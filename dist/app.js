@@ -168,22 +168,28 @@
   function pickNext(scope) {
     const deck = ensureDeck(scope);
     if (!deck.length) return null;
-    let guard = deck.length + 1;
-    while (guard-- > 0) {
-      const k = deck[0];
-      if (!byKey.has(k) || mOf(k) >= 3) { deck.shift(); continue; }
-      const it = state.items[k];
-      const due = it ? (it.due || 0) : 0;
-      if (due <= state.n) return k;
-      deck.push(deck.shift());
+    for (let i = deck.length - 1; i >= 0; i--) {
+      const k = deck[i];
+      if (!byKey.has(k) || mOf(k) >= 3) deck.splice(i, 1);
     }
-    let best = 0;
-    for (let i = 1; i < deck.length; i++) {
-      const di = state.items[deck[i]] ? (state.items[deck[i]].due || 0) : 0;
-      const db = state.items[deck[best]] ? (state.items[deck[best]].due || 0) : 0;
-      if (di < db) best = i;
+    if (!deck.length) return null;
+    // 取队列中第一个已到期的词（新词 due=0，始终优先从队首进入）
+    let pick = -1;
+    for (let i = 0; i < deck.length; i++) {
+      const it = state.items[deck[i]];
+      if (!it || (it.due || 0) <= state.n) { pick = i; break; }
     }
-    return deck[best];
+    if (pick < 0) {
+      // 都在冷却中（如该字母只剩 1 个词）：取最早到期的
+      let best = 0, bd = Infinity;
+      for (let i = 0; i < deck.length; i++) {
+        const it = state.items[deck[i]];
+        const d = it ? (it.due || 0) : 0;
+        if (d < bd) { bd = d; best = i; }
+      }
+      pick = best;
+    }
+    return deck[pick];
   }
   function recordAnswer(scope, key, correct) {
     state.n += 1;
@@ -195,7 +201,13 @@
       const deck = state.deck.ids;
       const idx = deck.indexOf(key);
       if (idx >= 0) deck.splice(idx, 1);
-      if (it.m < 3) deck.splice(Math.min(4, deck.length), 0, key);
+      if (it.m < 3) {
+        // 穿插考察：答对后不立即贴近队首，而是放回队列中部靠后的随机位置，
+        // 让新词持续从队首进入，已练过的词随机穿插其中；掌握度越高间隔越远。
+        const base = 4 + Math.floor(Math.random() * (6 + it.m * 6));
+        const pos = Math.min(deck.length, base);
+        deck.splice(pos, 0, key);
+      }
     }
     if (!state.today || state.today.date !== todayStr()) state.today = { date: todayStr(), count: 0, ok: 0 };
     state.today.count += 1;
@@ -326,8 +338,8 @@
       '<section class="card details-rules">' +
         '<details><summary>练习规则说明</summary>' +
         '<ul>' +
-          '<li>每个词组要依次通过 <b>③ 语义判断 → ② 核心词填空 → ① 介词选择</b>，每过一种掌握度 +1，满 3 才算掌握。</li>' +
-          '<li>同一个词组两次出现之间至少间隔 <b>4 道题</b>，用来对抗遗忘。</li>' +
+          '<li>每个词组独立计数：依次通过 <b>③ 语义判断 → ② 核心词填空 → ① 介词选择</b>，连续答对满 3 次（掌握度 3）才算掌握。</li>' +
+          '<li>新词组不断从队列进入，练过的词组会<b>随机穿插</b>其中再次出现；同一个词组两次出现之间至少间隔 <b>4 道题</b>。</li>' +
           '<li>任何一步答错，该词组掌握度<b>清零</b>，重新排队并从形式 ③ 开始。</li>' +
           '<li>不设错题本：词表只分「已掌握」和「未掌握」，可随时导出 Word。</li>' +
           '<li>进度保存在本机浏览器中，换设备或清除浏览数据会丢失。</li>' +
