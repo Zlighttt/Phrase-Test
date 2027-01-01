@@ -4,7 +4,7 @@
 # 例句模板：{c:核心词} 表示形式②要挖空的词；{p:介词} 表示形式①要挖空的介词；每个模板各出现一次。
 # 中文分块：用 / 分隔语义块，用 *...* 标出词组所表达的目标语义块（有且仅有一块）。
 #
-# 以下为全部词组（按两份扫描件顺序收录，共 819 条）
+# 以下为全部词组（按两份扫描件顺序收录，共 818 条）
 be / go against|反对；与……背道而驰|He {c:went} {p:against} his parents' wishes and became an artist.|他 / *违背了父母的意愿* / ，成为了一名艺术家。
 apply ... to ...|将……运用于……|You should {c:apply} what you have learned in class {p:to} practice.|你应该 / 把课堂上所学到的知识 / *运用于* / 实践活动。
 apply to sb. for sth.|向某人申请某物|He {c:applied} {p:to} the company for a position.|他 / *向这家公司申请* / 了一个职位。
@@ -204,7 +204,6 @@ exchange ... for ...|以……换取……|You can {c:exchange} your old phone {
 exchange ideas with|与……交流看法|It's a good idea to {c:exchange} ideas {p:with} your father.|和父亲 / *交流看法* / 是个好主意。
 be engaged in|从事；参与|He has been {c:engaged} {p:in} a research on climate change.|他 / 一直 / *从事* / 气候变化方面的研究。
 establish oneself as|确立……的地位|He {c:established} himself {p:as} a well-known musician.|他 / 最终 / *确立了自己作为知名音乐家的地位*。
-not ... until ...|直到……才……|He didn't {c:establish} himself as a writer {p:until} the late 20th century.|直到二十世纪末 / 他 / *才确立* / 自己作为作家的地位。
 enter for|报名参加（比赛等）|She decided to {c:enter} {p:for} the model competition.|她决定 / *报名参加* / 模特大赛。
 except that / except for|除了……之外|The room was almost empty {c:except} {p:for} a chair or two.|房间里 / 几乎空空如也 / ，*除了* / 一两把椅子。
 be exposed to / expose ... to ...|暴露于；接触|Being much {c:exposed} {p:to} books is helpful to our growth.|经常阅读 / *接触书籍* / 对我们的成长有益。
@@ -297,7 +296,7 @@ hold a farewell party|举行欢送会|We will {c:hold} a farewell party {p:in} h
 in honor of|为纪念/庆祝；向……致敬|We will hold a farewell party {p:in} {c:honor} of the retired workers tomorrow.|明天 / 我们将举行欢送会 / *向退休工人致敬*。
 lose heart|灰心丧气；失去信心|He never {c:loses} heart {p:after} failures.|失败后 / 他 / 从不 / *灰心*。
 no matter what|无论什么|No {c:matter} {p:what} difficulty he is in, he never gives up.|*无论遇到什么困难* / ，他 / 从不放弃。
-can't help doing|忍不住做某事|His mother couldn't help {c:laughing} {p:at} the funny video.|他妈妈 / 看到这个搞笑视频 / *忍不住笑了起来*。
+can't help doing|忍不住做某事；情不自禁做某事|His mother couldn't {c:help} laughing {p:at} the funny video.|他妈妈 / 看到这个搞笑视频 / *忍不住笑了起来*。
 be held up|被耽搁；被阻碍|The patient's operation was not {c:held} {p:up} by the storm.|病人的手术 / 最终 / *没有被暴风雨耽搁*。
 have a negative / positive impact on|对……有负面/正面影响|Overuse of mobile phones can have a negative {c:impact} {p:on} our health.|过度使用手机 / 可能 / *对我们的健康产生负面影响*。
 hesitate to do|犹豫做某事|Don't {c:hesitate} {p:to} ask your teachers for help.|不要 / *犹豫* / 向老师求助。
@@ -331,7 +330,7 @@ seize a chance|抓住机会|You should {c:seize} every chance {p:of} learning.|�
 have no interest in|对……没有兴趣|I {c:have} no interest {p:in} TV plays of this kind.|我 / 完全 / *对这类电视剧没有兴趣*。
 follow the same pattern|千篇一律；遵循同样的模式|These novels all {c:follow} the same pattern {p:in} plot.|这些小说 / 在情节上 / 都 / *遵循同样的模式*。
 imagine sb. doing|想象某人做某事|You can hardly {c:imagine} Peter making a speech {p:on} the platform.|你 / 几乎无法 / *想象彼得* / 在讲台上演讲。
-unless|除非被……|You should remain silent {p:unless} {c:invited} to speak.|*除非被邀请* / ，否则你 / 应该保持沉默。
+unless|除非；如果不|You should remain silent {c:unless} you are invited {p:to} speak.|*除非被邀请发言* / ，否则你 / 应该保持沉默。
 remain silent / remain|保持沉默；继续保持……状态|You should {c:remain} silent {p:at} the meeting.|在会上 / 你 / 应该 / *保持沉默*。
 keep sb. informed of|让某人了解……的最新动态|The Internet {c:keeps} us informed {p:of} what is happening.|互联网 / *让我们了解* / 正在发生的事情。
 identify sb. as|将某人认定为|People {c:identified} me {p:as} an ordinary farmer's wife.|人们 / *把我认定为* / 一位普通的农妇。
@@ -425,7 +424,7 @@ in memory of|为了纪念；以……的名义|He founded the charity {p:in} {c:
 late|已故的（放在名词前）|The charity was set up in memory of his {c:late} wife {p:in} 2008.|这家慈善机构 / 于 2008 年 / 成立 / *以纪念他已故的妻子*。
 motivate sb. to do|激励/促使某人做某事|What was it that {c:motivated} Xiao Wang {p:to} learn electronic engineering?|究竟是什么 / *促使小王* / 学习电子工程的？
 take ... by mistake|误拿某物|Someone must have {c:taken} my umbrella {p:by} mistake.|一定有人 / *误拿了* / 我的雨伞。
-must have done|肯定已经做……|Someone {c:must} have taken my umbrella {p:by} mistake.|肯定有人 / *误拿了* / 我的雨伞。
+must have done|肯定已经做过……|The road is so wet. It {c:must} have rained heavily {p:during} the night.|路面这么湿 / *夜里肯定下过大雨*。
 can't afford|承担不起；无法负担|He can't {c:afford} a failure like this {p:at} this stage.|现阶段 / 他 / *承受不起* / 这样的失败。
 be named after|以……命名|The new album is {c:named} {p:after} the singer's mother.|据说 / 这张新专辑 / *是以歌手母亲的名字命名的*。
 by means of|凭借；通过……方式|She can communicate with others {p:by} {c:means} of gesture.|她 / *通过手势* / 与人交流。
