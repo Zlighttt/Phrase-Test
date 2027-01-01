@@ -32,6 +32,10 @@
     near: ['by', 'beside', 'around'], all: ['whole', 'every', 'both']
   };
   const FALLBACK_PREPS = ['in', 'on', 'at', 'to', 'for', 'with', 'of', 'from', 'by', 'about', 'into', 'over'];
+  const EXTRA_PREPS = ['up', 'out', 'off', 'back', 'under', 'against', 'as', 'than', 'through', 'during',
+    'within', 'without', 'toward', 'since', 'per', 'via', 'beyond', 'behind', 'across', 'along', 'around', 'near'];
+  // 这些挖空词是连词/wh-词，不叫“介词”，提示语要换措辞
+  const CONJ_BLANKS = { when: 1, whether: 1, that: 1, how: 1, what: 1, why: 1, where: 1, if: 1, while: 1, unless: 1, until: 1, or: 1, and: 1, than: 1 };
 
   function shuffle(arr, rnd) {
     rnd = rnd || Math.random;
@@ -77,14 +81,22 @@
     });
     const targetIdx = chunks.findIndex(function (c) { return c.target; });
     const rnd = seededRng(raw.p.toLowerCase());
-    let pool = PREP_DISTRACTORS[prep.toLowerCase()] || FALLBACK_PREPS;
-    pool = pool.filter(function (p) { return p !== prep.toLowerCase(); });
+    // 词组名里出现过的词（含 `when/whether` 这类斜杠并列变体）一律不进干扰项，
+    // 否则会出现“正确答案就是词组里另一种写法，却被当错误项”的冤判。
+    const nameTokens = raw.p.toLowerCase().match(/[a-z]+/g) || [];
+    const banned = function (w) { return nameTokens.indexOf(w) >= 0; };
+    let pool = (PREP_DISTRACTORS[prep.toLowerCase()] || FALLBACK_PREPS).filter(function (p) {
+      return p !== prep.toLowerCase() && !banned(p);
+    });
     const opts = [prep];
     for (let i = 0; i < pool.length && opts.length < 4; i++) {
       if (opts.indexOf(pool[i]) < 0) opts.push(pool[i]);
     }
-    for (let i = 0; i < FALLBACK_PREPS.length && opts.length < 4; i++) {
-      if (opts.indexOf(FALLBACK_PREPS[i]) < 0) opts.push(FALLBACK_PREPS[i]);
+    const backup = FALLBACK_PREPS.concat(EXTRA_PREPS).filter(function (p) {
+      return p !== prep.toLowerCase() && !banned(p);
+    });
+    for (let i = 0; i < backup.length && opts.length < 4; i++) {
+      if (opts.indexOf(backup[i]) < 0) opts.push(backup[i]);
     }
     shuffle(opts, rnd);
     return {
@@ -231,6 +243,10 @@
   const $view = document.getElementById('view');
   function esc(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  // 原书用 a/b 并列两种写法（如 when/whether），提示一下免得当成题目里的错字
+  function slashNote(s) {
+    return /\//.test(String(s || '')) ? ' <span class="muted" style="font-weight:400">（斜杠表示两种写法均可）</span>' : '';
   }
   let toastTimer = null;
   function toast(msg) {
@@ -477,9 +493,9 @@
       }).join('');
       body =
         '<div class="qcard card">' +
-          '<div class="qtop"><span class="badge' + badgeCls + '">' + FORM_BADGE[1] + '</span>' +
+          '<div class="qtop"><span class="badge' + badgeCls + '">' + (CONJ_BLANKS[String(ph.prep).toLowerCase()] ? '形式 ① · 选词填空' : FORM_BADGE[1]) + '</span>' +
             '<span class="dots' + (cur.answered && cur.masteryAfter >= 3 ? ' done' : '') + '">掌握度 ' + dots + '</span></div>' +
-          '<p class="qhint">选择正确的介词，补全例句中的词组：</p>' +
+          '<p class="qhint">' + (CONJ_BLANKS[String(ph.prep).toLowerCase()] ? '选择正确的词，补全例句中的词组：' : '选择正确的介词，补全例句中的词组：') + '</p>' +
           '<div class="sentence">' + sentenceHtml(ph.parts1, cur.answered, cur.correct ? 'ok' : 'bad', cur.correct ? ph.prep : (ph.prepOpts[cur.picked] || '—')) + '</div>' +
           '<p class="zh-line">' + esc(ph.zhFull) + '</p>' +
           '<div class="options" id="options">' + optsHtml + '</div>' +
@@ -511,7 +527,7 @@
           '<div class="fb-title">' + (good ? '✓ 回答正确' : '✗ 回答错误') + '<span class="small" style="font-weight:600;color:var(--muted)">' + sub + '</span></div>' +
           answerLine +
           '<div class="fb-grid">' +
-            '<div><span class="k">词组 / 含义</span><b>' + esc(ph.phrase) + '</b> <span class="muted">· ' + esc(ph.meaning) + '</span></div>' +
+            '<div><span class="k">词组 / 含义</span><b>' + esc(ph.phrase) + '</b>' + slashNote(ph.phrase) + ' <span class="muted">· ' + esc(ph.meaning) + '</span></div>' +
             '<div><span class="k">完整例句</span><span class="en">' + esc(ph.fullSentence) + '</span></div>' +
             '<div><span class="k">例句译文</span>' + zhHighlight + '</div>' +
           '</div>' +
