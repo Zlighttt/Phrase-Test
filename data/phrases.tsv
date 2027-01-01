@@ -1,0 +1,33 @@
+﻿# 数据文件说明（data/phrases.tsv）
+# 每行一个词组，4 个字段用 | 分隔：
+#   词组 | 含义 | 例句模板 | 中文分块
+# 例句模板：{c:核心词} 表示形式②要挖空的词；{p:介词} 表示形式①要挖空的介词；每个模板各出现一次。
+# 中文分块：用 / 分隔语义块，用 *...* 标出词组所表达的目标语义块（有且仅有一块）。
+#
+# 以下为示例条目（将替换为完整数据）
+be / go against|反对；与……背道而驰|He {c:went} {p:against} his parents' wishes and became an artist.|他 / *违背了父母的意愿* / ，成为了一名艺术家。
+apply ... to ...|将……运用于……|You should {c:apply} what you have learned in class {p:to} practice.|你应该 / 把课堂上所学到的知识 / *运用于* / 实践活动。
+apply to sb. for sth.|向某人申请某物|He {c:applied} {p:to} the company for a position.|他 / *向这家公司申请* / 了一个职位。
+apply to ...|适用于|This law doesn't {c:apply} {p:to} everyone.|这项法律 / 并不 / *适用于* / 每个人。
+be alert to sth.|对……保持警觉|Drivers must be {c:alert} {p:to} the changing road conditions at night.|司机 / 夜间 / 必须 / *对不断变化的路况保持警觉*。
+alert sb. to sth.|提醒某人注意……|He wanted to {c:alert} people {p:to} the activities of the group.|他想 / *提醒人们注意* / 这个组织的活动。
+arrange for sb. to do|安排某人做某事|I have {c:arranged} {p:for} a taxi to meet you at the airport.|我已经 / *安排了一辆出租车* / 去机场接你。
+appeal to sb. to do|呼吁某人做某事|The government {c:appeals} {p:to} the public to vote against the project.|政府 / *呼吁公众* / 投票反对这个项目。
+appeal to sb.（吸引）|对某人有吸引力|Do these paintings {c:appeal} {p:to} you?|这些画 / *对你有吸引力* / 吗？
+be ashamed of / that|为……感到羞愧|He felt much {c:ashamed} {p:of} breaking his promise.|他 / 因为违背了诺言 / *感到很羞愧*。
+have no alternative but to do|别无选择，只能……|Sometimes he has no {c:alternative} {p:but} to buy something he doesn't need.|有时候 / 他 / *别无选择* / ，只能买些不需要的东西。
+apologize to sb. for sth.|为某事向某人道歉|You should {c:apologize} {p:to} the people present for what you have just done.|你应该 / 为刚才所做的事 / *向在场的人道歉*。
+assign sb. sth. / assign sb. to do|布置；指定某人做某事|The teacher {c:assigned} a different task {p:to} each group.|老师 / *给每个小组布置了* / 不同的任务。
+aim to do / be aimed at doing|旨在；目标是|The art festival {c:aims} {p:to} provide an opportunity for students to show their talents.|这次艺术节 / *旨在提供机会* / 让学生展示才华。
+arise from|由……产生；起源于|Many social problems have {c:arisen} {p:from} the negative effects of the internet.|许多社会问题 / *源于* / 互联网的负面影响。
+be anxious about|为……焦虑担忧|Don't be {c:anxious} {p:about} everyday things.|不要 / 为日常琐事 / *焦虑担忧*。
+ask sb. for advice on|就……向某人请教|You can {c:ask} Professor Wang {p:for} advice on your composition.|你可以 / 就你的作文 / *向王教授请教*。
+appreciate doing|感激某人做某事|We really {c:appreciate} your help {p:with} the project.|我们 / *非常感谢你* / 对这个项目的帮助。
+allow doing / allow sb. to do|允许做某事|Our teacher doesn't {c:allow} us to leave the classroom {p:without} permission.|我们老师 / *不允许我们* / 未经允许离开教室。
+not as ... as ...|不如……；与……一样|This sofa is not {c:as} comfortable {p:as} it used to be.|这张沙发 / 现在 / *不如以前那么舒适*。
+appear to do / it appears that|似乎；看来|Xiao Wang {c:appears} not {p:to} be satisfied with the progress.|小王 / *似乎* / 对目前的进展并不满意。
+take ... into account|把……考虑在内|You should {c:take} the limited budget {p:into} account before making a decision.|你应该 / 在做决定前 / *把有限的预算考虑在内*。
+give a ... account of sth.|对某事进行……报道|The newspaper {c:gave} a vivid account {p:of} the accident yesterday.|这家报纸 / 昨天 / *对这场事故进行了生动的报道*。
+on account of|由于|We delayed our departure {p:on} {c:account} of the bad weather.|*由于天气恶劣* / ，我们 / 不得不推迟出发。
+account for|解释；占比|His illness {c:accounts} {p:for} his absence.|他的病 / *解释了* / 他缺席的原因。
+be amazed at / to do|对……感到惊讶|We were {c:amazed} {p:at} her wonderful performance.|我们 / 对她的精彩表演 / *感到非常惊讶*。
