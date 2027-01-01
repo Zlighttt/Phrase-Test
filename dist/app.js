@@ -21,7 +21,15 @@
     upon: ['on', 'in', 'at'], like: ['as', 'than', 'for'], since: ['from', 'for', 'after'], during: ['in', 'for', 'at'],
     within: ['in', 'at', 'by'], beyond: ['over', 'past', 'above'], across: ['through', 'over', 'along'], along: ['across', 'through', 'around'],
     behind: ['after', 'from', 'in'], despite: ['with', 'for', 'of'], except: ['besides', 'from', 'but'], besides: ['except', 'with', 'of'],
-    but: ['than', 'except', 'besides'], per: ['by', 'in', 'for'], via: ['by', 'through', 'with'], beneath: ['under', 'below', 'from']
+    but: ['than', 'besides', 'beyond'], per: ['by', 'in', 'for'], via: ['by', 'through', 'with'], beneath: ['under', 'below', 'from'],
+    unless: ['if', 'until', 'since'], if: ['unless', 'whether', 'though'], while: ['when', 'as', 'although'],
+    how: ['what', 'when', 'where'], when: ['how', 'what', 'whether'], whether: ['if', 'that', 'when'],
+    what: ['how', 'which', 'that'], where: ['when', 'what', 'how'], that: ['what', 'which', 'if'],
+    until: ['unless', 'since', 'till'], throughout: ['through', 'during', 'across'],
+    or: ['and', 'but', 'nor'], and: ['or', 'but', 'with'], back: ['away', 'off', 'out'],
+    aside: ['apart', 'back', 'away'], forward: ['back', 'ahead', 'on'],
+    given: ['considering', 'despite', 'with'], according: ['due', 'owing', 'related'],
+    near: ['by', 'beside', 'around'], all: ['whole', 'every', 'both']
   };
   const FALLBACK_PREPS = ['in', 'on', 'at', 'to', 'for', 'with', 'of', 'from', 'by', 'about', 'into', 'over'];
 
