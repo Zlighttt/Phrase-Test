@@ -553,7 +553,7 @@
           else if (i === cur.picked) cls += ' bad';
           else cls += ' dim';
         }
-        return '<button class="' + cls + '" data-i="' + i + '"' + (cur.answered ? ' disabled' : '') + '>' + esc(c.text) + '</button>';
+        return '<button class="' + cls + '" data-i="' + i + '"' + (cur.answered ? ' disabled' : '') + '><kbd>' + (i + 1) + '</kbd>' + esc(c.text) + '</button>';
       }).join('');
       body =
         '<div class="qcard card">' +
