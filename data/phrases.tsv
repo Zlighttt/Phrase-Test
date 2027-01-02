@@ -6,7 +6,7 @@
 # 中文分块：用 / 分隔语义块，用 *...* 标出词组所表达的目标语义块（有且仅有一块）。
 # 自动规则：若 {p:...} 挖的词不在词组名中（如 appreciate doing 里顺带出现的 with），该条只考 ③→② 两关，省去形式①。
 #
-# 以下为全部词组（按两份扫描件顺序收录，共 817 条）
+# 以下为全部词组（按两份扫描件顺序收录，共 816 条）
 be / go against|反对；与……背道而驰|He {c:went/was} {p:against} his parents' wishes and became an artist.|他 / *违背了父母的意愿* / ，成为了一名艺术家。
 apply ... to ...|将……运用于……|You should {c:apply} what you have learned in class {p:to} practice.|你应该 / 把课堂上所学到的知识 / *运用于* / 实践活动。
 apply to sb. for sth.|向某人申请某物|He {c:applied} {p:to} the company for a position.|他 / *向这家公司申请* / 了一个职位。||tf:applies
@@ -634,7 +634,6 @@ show off|炫耀；表现自己|He couldn't resist {c:showing} {p:off} his new ca
 stay up|熬夜|She often {c:stays} {p:up} late preparing for important exams.|她常常 / *熬夜* / 为重要考试做准备。
 sign up for|报名参加|More than fifty students {c:signed} {p:up} for the summer coding camp.|五十多名学生 / *报名参加了暑期编程夏令营*。||tf:sign
 in search of|寻找；寻求|Many young people move abroad in {c:search} {p:of} better opportunities.|许多年轻人移居国外 / *寻找更好的机会*。
-suggest (sb./sb.'s) doing|建议（某人）做|I {c:suggested} him not always living in the shadow {p:of} the last failure.|*我建议他* / 不要总生活在上次失败的阴影里。
 sooner or later|迟早|The truth about the scandal will come out sooner {p:or} {c:later}.|关于这起丑闻的真相 / *迟早会水落石出*。
 a matter of great/little/no significance|非常/几乎不/毫不重要的问题|To most experts, the minor delay was a matter {p:of} little {c:significance}.|对大多数专家来说 / *这一小小的延误是无关紧要的问题*。
 be/feel stressed (out)|紧张，焦虑不安；饱受压力，疲惫不堪|Modern people are so committed to work that they often feel {c:stressed} {p:out}.|现代人 / 工作太投入 / *常常感到疲惫不堪*。
