@@ -778,12 +778,14 @@
   document.addEventListener('keydown', function (e) {
     if (!cur || parseRoute().name !== 'practice') return;
     const tag = (e.target && e.target.tagName) || '';
+    // 输入框内的按键一律交给输入框自己的处理器（回车提交），
+    // 否则同一事件冒泡到这里时题目已判完，会被当成「回车下一题」直接跳走。
+    if (tag === 'INPUT') return;
     if (cur.answered) {
       if (e.key === 'Enter' && tag !== 'BUTTON') { e.preventDefault(); nextQuestion(); return; }
       if (e.key === 'ArrowLeft') { e.preventDefault(); prevQuestion(); }
       return;
     }
-    if (tag === 'INPUT') return;
     if (e.key === 'ArrowLeft') { e.preventDefault(); prevQuestion(); return; }
     const ph = byKey.get(cur.key);
     if (cur.form === 1 && ph.multi && e.key === 'Enter') { e.preventDefault(); submitMulti(); return; }
