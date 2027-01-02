@@ -119,8 +119,12 @@ fs.mkdirSync(DIST, { recursive: true });
 for (const f of fs.readdirSync(WEB)) {
   fs.copyFileSync(path.join(WEB, f), path.join(DIST, f));
 }
+const buildTag = process.env.GITHUB_SHA ? process.env.GITHUB_SHA.slice(0, 8) : 'local-' + Date.now().toString(36);
+// 给静态资源引用注入版本号，避免浏览器/GitHub Pages 缓存旧脚本（max-age=600）
+const indexHtml = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
+fs.writeFileSync(path.join(DIST, 'index.html'), indexHtml.replace(/__BUILD__/g, buildTag), 'utf8');
 const buildInfo = {
-  version: (process.env.GITHUB_SHA || 'local').slice(0, 8),
+  version: buildTag,
   builtAt: new Date().toISOString(),
   count: phrases.length
 };
