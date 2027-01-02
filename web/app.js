@@ -129,6 +129,7 @@
       prepAlts: prepAlts,
       multi: multi,
       art: art,
+      noF1: !!raw.noF1,
       prepOpts: opts,
       parts2: buildParts(raw.t, 'c'),
       parts1: art ? buildParts(raw.t, 'a') : buildParts(raw.t, 'p'),
@@ -174,6 +175,16 @@
     try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) { /* ignore */ }
   }
   function mOf(key) { const it = state.items[key]; return it ? it.m : 0; }
+  // 需要过的关卡数：普通词组 3 关（③→②→①）；挖空的词不属于词组本身的，省去形式①，只考 2 关
+  function needOf(key) { const ph = byKey.get(key); return ph && ph.noF1 ? 2 : 3; }
+  // 兼容旧进度：两关词若停在 m=2（三关时代已过 ③②），直接升级为已掌握
+  (function migrateNoF1() {
+    let changed = false;
+    Object.keys(state.items).forEach(function (k) {
+      if (needOf(k) === 2 && state.items[k].m === 2) { state.items[k].m = 3; changed = true; }
+    });
+    if (changed) { try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) { /* ignore */ } }
+  })();
   function itemOf(key) {
     let it = state.items[key];
     if (!it) { it = { m: 0, due: 0, ok: 0, bad: 0 }; state.items[key] = it; }
@@ -226,7 +237,11 @@
   function recordAnswer(scope, key, correct) {
     state.n += 1;
     const it = itemOf(key);
-    if (correct) { it.m = Math.min(3, it.m + 1); it.ok += 1; }
+    if (correct) {
+      it.m = Math.min(3, it.m + 1);
+      if (needOf(key) === 2 && it.m === 2) it.m = 3; // 两关词：通过 ② 后直接算掌握
+      it.ok += 1;
+    }
     else { it.m = 0; it.bad += 1; }
     it.due = it.m >= 3 ? 1e9 : state.n + 4;
     if (state.deck && Array.isArray(state.deck.ids)) {
@@ -383,6 +398,7 @@
         '<details><summary>练习规则说明</summary>' +
         '<ul>' +
           '<li>每个词组独立计数：依次通过 <b>③ 语义判断 → ② 核心词填空 → ① 选词填空</b>（普通过考介词，带定冠词的词组考冠词 the/a/an/不填，并列写法的词组出多选），连续答对满 3 次（掌握度 3）才算掌握。</li>' +
+          '<li>少数词组本身既没有介词也没有冠词可考（如 lose heart、make progress），这类词组<b>省去形式 ①</b>，只考 <b>③ → ②</b> 两关，通过即掌握。</li>' +
           '<li>新词组不断从队列进入，练过的词组会<b>随机穿插</b>其中再次出现；同一个词组两次出现之间至少间隔 <b>4 道题</b>。</li>' +
           '<li>任何一步答错，该词组掌握度<b>清零</b>，重新排队并从形式 ③ 开始。</li>' +
           '<li>不设错题本：词表只分「已掌握」和「未掌握」，可随时导出 Word。</li>' +
@@ -470,11 +486,12 @@
 
     const ph = byKey.get(cur.key);
     const form = cur.form;
+    const need = needOf(cur.key);
+    const mNow = cur.answered ? cur.masteryAfter : mOf(cur.key);
     const badgeCls = form === 3 ? '' : (form === 2 ? ' f2' : ' f1');
-    const dots = [1, 2, 3].map(function (i) {
-      const on = i <= (cur.answered ? cur.masteryAfter : mOf(cur.key)) ? ' on' : '';
-      return '<i class="' + on.trim() + '"></i>';
-    }).join('');
+    const dots = [];
+    for (let di = 1; di <= need; di++) dots.push('<i class="' + (di <= Math.min(mNow, need) ? 'on' : '') + '"></i>');
+    const dotsHtml = dots.join('');
 
     let body = '';
     if (form === 3) {
@@ -490,7 +507,7 @@
       body =
         '<div class="qcard card">' +
           '<div class="qtop"><span class="badge' + badgeCls + '">' + FORM_BADGE[3] + '</span>' +
-            '<span class="dots' + (cur.answered && cur.masteryAfter >= 3 ? ' done' : '') + '">掌握度 ' + dots + '</span></div>' +
+            '<span class="dots' + (cur.answered && cur.masteryAfter >= need ? ' done' : '') + '">掌握度 ' + dotsHtml + '</span></div>' +
           '<p class="qhint">读下面例句的中文，点击这个英文词组所表达的语义块：</p>' +
           '<div class="phrase-big">' + esc(ph.phrase) + '</div>' +
           '<div class="chunks" id="chunks">' + chunksHtml + '</div>' +
@@ -500,7 +517,7 @@
       body =
         '<div class="qcard card">' +
           '<div class="qtop"><span class="badge' + badgeCls + '">' + FORM_BADGE[2] + '</span>' +
-            '<span class="dots' + (cur.answered && cur.masteryAfter >= 3 ? ' done' : '') + '">掌握度 ' + dots + '</span></div>' +
+            '<span class="dots' + (cur.answered && cur.masteryAfter >= need ? ' done' : '') + '">掌握度 ' + dotsHtml + '</span></div>' +
           '<p class="qhint">根据中文提示，补全例句中词组的核心词：</p>' +
           '<div class="sentence">' + sentenceHtml(ph.parts2, cur.answered, cur.correct ? 'ok' : 'bad', cur.correct ? ph.core : (cur.typed || '—')) + '</div>' +
           '<p class="zh-line">' + esc(ph.zhFull) + '</p>' +
@@ -538,7 +555,7 @@
       body =
         '<div class="qcard card">' +
           '<div class="qtop"><span class="badge' + badgeCls + '">' + f1Badge + '</span>' +
-            '<span class="dots' + (cur.answered && cur.masteryAfter >= 3 ? ' done' : '') + '">掌握度 ' + dots + '</span></div>' +
+            '<span class="dots' + (cur.answered && cur.masteryAfter >= need ? ' done' : '') + '">掌握度 ' + dotsHtml + '</span></div>' +
           '<p class="qhint">' + f1Hint + '</p>' +
           '<div class="sentence">' + sentenceHtml(ph.parts1, cur.answered, cur.correct ? 'ok' : 'bad', blankTxt) + '</div>' +
           '<p class="zh-line">' + esc(ph.zhFull) + '</p>' +
@@ -554,9 +571,11 @@
       const good = cur.correct;
       let sub;
       if (good) {
-        sub = cur.masteryAfter >= 3
-          ? '三个形式全部通过，该词组已掌握！'
-          : '掌握度 +1（当前 ' + cur.masteryAfter + '/3），间隔 4 题后会再次出现。';
+        if (cur.masteryAfter >= need) {
+          sub = (need === 2 ? '两关全部通过（该词组没有可考的介词，已省去形式①），该词组已掌握！' : '三个形式全部通过，该词组已掌握！');
+        } else {
+          sub = '掌握度 +1（当前 ' + cur.masteryAfter + '/' + need + '），间隔 4 题后会再次出现。';
+        }
       } else {
         sub = '掌握度已清零，间隔 4 题后会重新出现（从形式 ③ 开始）。';
       }
@@ -941,7 +960,7 @@
       const secB = (mode === 'done') ? [] : undone;
       let idx = 0;
       if (secA.length) {
-        body += docP('一、已掌握（' + secA.length + ' 个，掌握度 3/3）', { bold: true, size: 26, before: 120, after: 100 });
+        body += docP('一、已掌握（' + secA.length + ' 个）', { bold: true, size: 26, before: 120, after: 100 });
         body += docTable(
           [{ t: '序号', w: 520 }, { t: '词组', w: 1700 }, { t: '含义', w: 1500 }, { t: '例句', w: 3300 }, { t: '例句译文', w: 2600 }],
           secA.map(function (x) {
@@ -957,7 +976,8 @@
           [{ t: '序号', w: 520 }, { t: '词组', w: 1650 }, { t: '含义', w: 1450 }, { t: '掌握度', w: 850 }, { t: '下一步', w: 1200 }, { t: '例句', w: 3600 }],
           secB.map(function (x) {
             idx += 1;
-            const stage = x.m === 0 ? '0/3' : x.m + '/3';
+            const need = needOf(x.p.key);
+            const stage = Math.min(x.m, need) + '/' + need;
             const next = x.m >= 3 ? '已完成' : badgeOf(x.p, 3 - x.m).replace('形式 ', '形式 ').replace(' · ', ' ');
             return [String(idx), [x.p.phrase, { bold: true }], x.p.meaning, stage, next, x.p.fullSentence];
           })

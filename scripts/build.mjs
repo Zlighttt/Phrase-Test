@@ -95,9 +95,15 @@ lines.forEach((rawLine, idx) => {
   const letter = m ? m[0].toUpperCase() : '';
   if (!/^[A-Z]$/.test(letter)) errors.push(`第 ${lineNo} 行（${phrase}）：无法确定首字母`);
 
+  // 挖空的词不属于词组本身（如 appreciate doing 里顺带出现的 with）：
+  // 形式① 考它已无意义，这类词组只考 ③ 语义判断 → ② 核心词填空 两关。
+  const phraseTokens = phrase.toLowerCase().match(/[a-z]+/g) || [];
+  const noF1 = !art && !alts.length && !!prep && phraseTokens.indexOf(prep.toLowerCase()) < 0;
+
   phrases.push({
     id: phrases.length + 1, p: phrase, m: meaning, l: letter, t: tpl, z: chunks,
-    ...(alts.length ? { alts: [prep, ...alts] } : {})
+    ...(alts.length ? { alts: [prep, ...alts] } : {}),
+    ...(noF1 ? { noF1: true } : {})
   });
 });
 
@@ -124,7 +130,7 @@ fs.writeFileSync(path.join(DIST, 'data.js'), dataJs, 'utf8');
 // 统计
 const byLetter = {};
 phrases.forEach((p) => { byLetter[p.l] = (byLetter[p.l] || 0) + 1; });
-console.log(`构建成功：${phrases.length} 个词组`);
+console.log(`构建成功：${phrases.length} 个词组（其中 ${phrases.filter((p) => p.noF1).length} 个只考两关，省去形式①）`);
 console.log('字母分布：' + Object.keys(byLetter).sort().map((k) => `${k}:${byLetter[k]}`).join(' '));
 if (warnings.length) {
   console.log(`提示（${warnings.length} 条）：`);
