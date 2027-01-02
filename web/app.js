@@ -130,6 +130,8 @@
       multi: multi,
       art: art,
       noF1: !!raw.noF1,
+      tf: !!raw.tf,
+      tfForms: raw.tfForms || null,
       prepOpts: opts,
       parts2: buildParts(raw.t, 'c'),
       parts1: art ? buildParts(raw.t, 'a') : buildParts(raw.t, 'p'),
@@ -410,6 +412,7 @@
           '<ul>' +
             '<li>每个词组独立计数：依次通过 <b>③ 语义判断 → ② 核心词填空 → ① 选词填空</b>（普通过考介词，带定冠词的词组考冠词 the/a/an/不填，并列写法的词组出多选），连续答对满 3 次（掌握度 3）才算掌握。</li>' +
             '<li>少数词组本身既没有介词也没有冠词可考（如 lose heart、make progress），这类词组<b>省去形式 ①</b>，只考 <b>③ → ②</b> 两关，通过即掌握。</li>' +
+            '<li>形式 ② 的例句若<b>没有明显时态提示</b>（无 yesterday / every day / will 等时间词、频率词或助动词），核心词按该动词的其它时态或人称形式填写<b>也算对</b>（如 lived 填 lives / live / living 均可）。</li>' +
             '<li>新词组不断从队列进入，练过的词组会<b>随机穿插</b>其中再次出现；同一个词组两次出现之间至少间隔 <b>4 道题</b>。</li>' +
             '<li>任何一步答错，该词组掌握度<b>清零</b>，重新排队并从形式 ③ 开始。</li>' +
             '<li>不设错题本：词表只分「已掌握」和「未掌握」，可随时导出 Word。</li>' +
@@ -628,6 +631,9 @@
         sub = '掌握度已清零，间隔 4 题后会重新出现（从形式 ③ 开始）。';
       }
       let answerLine = '';
+      if (good && form === 2 && cur.typed && cur.typed.trim().toLowerCase() !== String(ph.core).toLowerCase()) {
+        answerLine = '<div class="fb-ans">该句没有时态提示：你填的 <b>' + esc(cur.typed.trim()) + '</b> 属于时态变体，也算对（例句参考形式：<b>' + esc(ph.core) + '</b>）</div>';
+      }
       if (!good) {
         if (form === 2) answerLine = '<div class="fb-ans">正确答案：<b>' + esc(ph.core) + '</b>' + (cur.typed ? '（你填的是：' + esc(cur.typed) + '）' : '') + '</div>';
         if (form === 1) {
@@ -635,6 +641,9 @@
           answerLine = '<div class="fb-ans">正确答案：<b>' + esc(at) + '</b>' + (ph.multi ? '（多选，需全部选中）' : '') + '</div>';
         }
         if (form === 3) answerLine = '<div class="fb-ans">正确语义块：<b>「' + esc(ph.chunks[ph.targetIdx].text) + '」</b></div>';
+      }
+      if (!good && form === 2 && ph.tfForms) {
+        answerLine += '<div class="fb-ans">该句没有时态提示，核心词的其它时态/人称形式（' + esc(ph.tfForms.join(' / ')) + '）也算对。</div>';
       }
       const zhHighlight = ph.chunks.map(function (c, i) {
         return i === ph.targetIdx ? '<b style="color:var(--primary)">' + esc(c.text) + '</b>' : esc(c.text);
@@ -737,7 +746,8 @@
     const norm = String(val || '').trim().toLowerCase().replace(/\s+/g, ' ').replace(/[’`]/g, "'");
     cur.typed = String(val || '').trim();
     if (!norm) { toast('请先输入答案'); return; }
-    const ok = ph.coreAlts.indexOf(norm) >= 0;
+    // 句子没有明显时态提示的（tf）条目：核心词填该动词的其它时态/人称形式也算对
+    const ok = ph.coreAlts.indexOf(norm) >= 0 || (!!ph.tfForms && ph.tfForms.indexOf(norm) >= 0);
     answer(ok, -1);
   }
 

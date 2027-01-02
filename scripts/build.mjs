@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { formsOfLemma } from './verbforms.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'data', 'phrases.tsv');
@@ -19,11 +20,11 @@ lines.forEach((rawLine, idx) => {
   const line = rawLine.trim();
   if (!line || line.startsWith('#')) return;
   const parts = line.split('|').map((s) => s.replace(/\s+/g, ' ').trim());
-  if (parts.length !== 4 && parts.length !== 5) {
-    errors.push(`第 ${lineNo} 行：应为 4 或 5 个字段（词组|含义|例句模板|中文分块[|并列答案]），实际 ${parts.length} 个`);
+  if (parts.length < 4 || parts.length > 6) {
+    errors.push(`第 ${lineNo} 行：应为 4–6 个字段（词组|含义|例句模板|中文分块[|并列答案][|标记]），实际 ${parts.length} 个`);
     return;
   }
-  const [phrase, meaning, tpl, zhRaw, altsRaw = ''] = parts;
+  const [phrase, meaning, tpl, zhRaw, altsRaw = '', flagRaw = ''] = parts;
   if (!phrase || !meaning || !tpl || !zhRaw) {
     errors.push(`第 ${lineNo} 行：存在空字段`);
     return;
@@ -100,10 +101,29 @@ lines.forEach((rawLine, idx) => {
   const phraseTokens = phrase.toLowerCase().match(/[a-z]+/g) || [];
   const noF1 = !art && !alts.length && !!prep && phraseTokens.indexOf(prep.toLowerCase()) < 0;
 
+  // 第 6 字段标记：tf:原形 = 句中无明显时态提示，形式② 核心词填空接受该动词的各时态/人称变体
+  // （如 live a simple/rich life 句中的 lived，填 lives / live / living 也算对）
+  const flags = flagRaw ? flagRaw.split(',').map((s) => s.trim()).filter(Boolean) : [];
+  let tfLemma = '';
+  flags.forEach((f) => {
+    const m = f.match(/^tf:([a-z]+)$/);
+    if (!m) errors.push(`第 ${lineNo} 行（${phrase}）：未知标记 "${f}"（应写作 tf:动词原形）`);
+    else tfLemma = m[1];
+  });
+  const tenseFree = !!tfLemma;
+  let tfForms = null;
+  if (tenseFree) {
+    tfForms = formsOfLemma(tfLemma);
+    if (tfForms.indexOf(core.toLowerCase()) < 0) {
+      errors.push(`第 ${lineNo} 行（${phrase}）：tf 原形 "${tfLemma}" 的形态 [${tfForms.join(', ')}] 不含句中核心词 "${core}"`);
+    }
+  }
+
   phrases.push({
     id: phrases.length + 1, p: phrase, m: meaning, l: letter, t: tpl, z: chunks,
     ...(alts.length ? { alts: [prep, ...alts] } : {}),
-    ...(noF1 ? { noF1: true } : {})
+    ...(noF1 ? { noF1: true } : {}),
+    ...(tenseFree ? { tf: true, tfForms } : {})
   });
 });
 
