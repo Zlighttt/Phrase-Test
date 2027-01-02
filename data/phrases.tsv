@@ -7,7 +7,7 @@
 # 自动规则：若 {p:...} 挖的词不在词组名中（如 appreciate doing 里顺带出现的 with），该条只考 ③→② 两关，省去形式①。
 #
 # 以下为全部词组（按两份扫描件顺序收录，共 817 条）
-be / go against|反对；与……背道而驰|He {c:went} {p:against} his parents' wishes and became an artist.|他 / *违背了父母的意愿* / ，成为了一名艺术家。||tf:go
+be / go against|反对；与……背道而驰|He {c:went} {p:against} his parents' wishes and became an artist.|他 / *违背了父母的意愿* / ，成为了一名艺术家。
 apply ... to ...|将……运用于……|You should {c:apply} what you have learned in class {p:to} practice.|你应该 / 把课堂上所学到的知识 / *运用于* / 实践活动。
 apply to sb. for sth.|向某人申请某物|He {c:applied} {p:to} the company for a position.|他 / *向这家公司申请* / 了一个职位。||tf:apply
 apply to ...|适用于|This law doesn't {c:apply} {p:to} everyone.|这项法律 / 并不 / *适用于* / 每个人。
@@ -88,7 +88,7 @@ break out|（战争/灾害等）爆发|A terrible fire {c:broke} {p:out} soon af
 bring ... to ...|将……带到……；为……带来|Street artists have {c:brought} brilliant colours {p:to} old neighbourhoods.|街头艺术家们 / *为老街区带来了* / 绚丽的色彩。
 bring ... back to life|使……恢复活力/生机|A few flowers can {c:bring} a dull room back {p:to} life.|几束鲜花 / 就 / *能让沉闷的房间恢复生机*。
 before it is too late|趁还来得及|Compliment those you love {p:before} it is too {c:late}.|*趁还来得及* / ，去赞美 / 你爱的人吧。
-fall behind|落后于|China no longer {c:falls} {p:behind} developed countries.|中国 / 不再 / *落后于* / 发达国家。||tf:fall
+fall behind|落后于|China no longer {c:falls} {p:behind} developed countries.|中国 / 不再 / *落后于* / 发达国家。
 can't stand doing|忍不住（不能忍受）……|I can't {c:stand} him laughing {p:at} others.|我 / *无法忍受* / 他嘲笑别人。
 have a good command of|精通；熟练掌握|Applicants are expected to {c:have} a good command {p:of} English.|应聘者 / 被要求 / *精通* / 英语。
 contrary to|与……相反|{c:Contrary} {p:to} what he expected, doing this job involves often going abroad.|*与他的预期相反* / ，做这份工作 / 需要经常出国。
@@ -113,7 +113,7 @@ be chosen as|被选为|Jim was {c:chosen} {p:as} captain of the football team.|�
 consist of|由……组成|Success {c:consists} {p:of} three important factors.|成功 / 往往 / *由三个重要因素组成*。
 be composed of|由……组成|Ba Jin's complete works are mainly {c:composed} {p:of} novels and essays.|巴金的全部作品 / 主要 / *由小说和散文组成*。
 consist in|在于；本质在于|The way to relieve stress {c:consists} {p:in} learning to relax.|缓解压力的方法 / *在于* / 学会放松。
-complain to sb. about / that|向某人抱怨……；抱怨说|She {c:complained} {p:to} me that her husband worked overtime.|她 / *向我抱怨说* / 她丈夫总是加班。||tf:complain
+complain to sb. about / that|向某人抱怨……；抱怨说|She {c:complained} {p:to} me that her husband worked overtime.|她 / *向我抱怨说* / 她丈夫总是加班。
 be confident of / that|对……有信心|The Chinese people are fully {c:confident} {p:of} their future.|中国人民 / 如今 / *对未来充满信心*。
 come up with|想出（主意/方案）|Peter {c:came} up {p:with} an idea at last.|彼得 / 终于 / *想出了一个主意*。||tf:come
 consider ... (as)|认为……是；把……视为|Many people {c:consider} him {p:as} a hero.|许多人 / *把他视为* / 英雄。
@@ -176,9 +176,9 @@ remain|仍然保持……状态|He {c:remains} unconscious {p:after} the acciden
 do one's best to do|尽力做某事|We will {c:do} our best {p:to} carry out our plan.|我们 / 会 / *尽最大努力* / 执行我们的计划。
 be dependent on|依赖；依靠|Whoever wants to survive must be {c:dependent} {p:on} society.|任何想生存的人 / 都 / *必须依靠* / 社会。
 distinguish ... from ...|区分……与……|There is something that {c:distinguishes} music {p:from} all other art forms.|有某种东西 / 能将 / *音乐与所有其他艺术形式区分开来*。
-it dawned on sb. that|某人突然意识到|It suddenly {c:dawned} {p:on} me that I was on the wrong train.|*我突然意识到* / 自己 / 上错了火车。||tf:dawn
+it dawned on sb. that|某人突然意识到|It suddenly {c:dawned} {p:on} me that I was on the wrong train.|*我突然意识到* / 自己 / 上错了火车。
 be down with|患（某种病）|I was {c:down} {p:with} a terrible cold last week.|上周 / 我 / *患了* / 重感冒。
-end in|以……结束；最终变成|He had a terrible cold which {c:ended} {p:in} a persistent bad cough.|他得了重感冒 / ，最后 / *发展成* / 顽固的咳嗽。||tf:end
+end in|以……结束；最终变成|He had a terrible cold which {c:ended} {p:in} a persistent bad cough.|他得了重感冒 / ，最后 / *发展成* / 顽固的咳嗽。
 delay doing|推迟做某事|He has {c:delayed} publishing the book {p:until} next year.|他 / 把这本书的出版 / *推迟到* / 明年。
 to one's disappointment|令人失望的是|Much {p:to} my {c:disappointment}, the dress was not available in my size.|让我 / *非常失望的是* / ，这条裙子 / 没有我的尺码。
 be in great / high demand|需求量大；供不应求|These books are {p:in} great {c:demand} among students.|这些书 / 在学生中 / *需求量很大*。
@@ -234,7 +234,7 @@ be dressed in|穿着……|The girl {c:dressed} {p:in} white is my cousin.|那�
 leave a deep impression on sb.|给某人留下深刻印象|The trip {c:left} a deep impression {p:on} me.|这次旅行 / 至今 / *给我留下了深刻的印象*。||tf:leave
 be of many gifts|多才多艺|The girl dressed in white was {p:of} many {c:gifts}.|据说 / 那位穿白衣的女孩 / *多才多艺*。
 be in favor of|支持；赞成|Most students are {p:in} {c:favor} of the suggestion.|大多数学生 / *赞成* / 这项建议。
-put forward|提出（建议/计划）|They discussed the suggestion he {c:put} {p:forward} at the meeting.|他们讨论了 / 他在会上 / *提出的* / 建议。||tf:put
+put forward|提出（建议/计划）|They discussed the suggestion he {c:put} {p:forward} at the meeting.|他们讨论了 / 他在会上 / *提出的* / 建议。
 only to find|结果却发现……|He hurried to the station, only {p:to} {c:find} the train had left.|他匆匆赶到车站 / ，*结果却发现* / 火车已经开走了。
 laugh at|嘲笑|We shouldn't {c:laugh} {p:at} others' mistakes.|我们 / 不应该 / *嘲笑* / 别人的错误。
 be famous for|以……著名|This area is {c:famous} {p:for} its beautiful scenery.|这个地区 / 一直 / *以美丽的风景而闻名*。
@@ -242,11 +242,11 @@ be harmful to|对……有害|It is {c:harmful} {p:to} expose one's skin to stro
 expose ... to ... / be exposed to|使……暴露于；接触|Don't {c:expose} your skin {p:to} strong sunlight.|不要 / *让皮肤暴露在* / 强烈的阳光下。
 figure out|弄明白；想清楚|Can you {c:figure} {p:out} how important volunteer work is to the community?|你能 / *弄明白* / 志愿工作对社区有多重要吗？
 fall on sb. to do|由某人负责/担当|It will {c:fall} {p:on} the headmaster to make the decision.|做这个决定 / 最终 / *将由校长负责*。
-explain to sb. + wh-clause|向某人解释……|The shop assistant {c:explained} {p:to} me why the necklace was worth the price.|店员 / *向我解释* / 这条项链为什么值这个价。||tf:explain
+explain to sb. + wh-clause|向某人解释……|The shop assistant {c:explained} {p:to} me why the necklace was worth the price.|店员 / *向我解释* / 这条项链为什么值这个价。
 be worth the price|物有所值|The necklace is {c:worth} {a:the} price for its fine design.|这条项链 / *物有所值* / ，因为设计精美。
 feel like doing|想要做某事|I {c:feel} {p:like} going for a picnic today.|我今天 / *想* / 去野餐。
 be familiar to sb. / be familiar with|为某人熟悉；熟悉……|This piece of music is {c:familiar} {p:to} people in their fifties.|这首乐曲 / 应该 / *为五十多岁的人所熟悉*。
-start with|以……开始|The show {c:started} {p:with} a piece of music and ended with a dance.|演出 / *以一首乐曲开始* / ，并以一支舞蹈结束。||tf:start
+start with|以……开始|The show {c:started} {p:with} a piece of music and ended with a dance.|演出 / *以一首乐曲开始* / ，并以一支舞蹈结束。
 face up to|勇于面对|We should {c:face} up {p:to} difficulties bravely.|我们 / 应该 / *勇敢面对* / 困难。
 keep calm|保持冷静|We must {c:keep} calm {p:in} the face of danger.|面对危险时 / 我们 / 必须 / *保持冷静*。
 do sb. a favor|帮某人忙|Would you {c:do} me {a:a} favor by closing the window?|你能 / *帮我个忙* / ，把窗户关上吗？
@@ -257,7 +257,7 @@ fall asleep|入睡；睡着|The children had {c:fallen} asleep {p:before} the pe
 be fascinated by|被……深深吸引|I was so {c:fascinated} {p:by} the sight that I forgot to leave.|我 / *被眼前的景象深深吸引* / ，忘了离开。
 take one's eyes off|移开目光|I can't {c:take} my eyes {p:off} it.|我 / 无法 / *把目光从它身上移开*。
 be filled with / fill sb. with|充满；使充满|You will be {c:filled} {p:with} hope after hearing the story.|听完这个故事 / ，你 / 心中 / *会充满希望*。
-fail to do|未能做到某事|He {c:failed} {p:to} understand what Professor Wang was talking about.|他 / *没能听懂* / 王教授在说什么。||tf:fail
+fail to do|未能做到某事|He {c:failed} {p:to} understand what Professor Wang was talking about.|他 / *没能听懂* / 王教授在说什么。
 focus on|专注于；以……为重点|Schools should {c:focus} {p:on} cultivating students' love for science.|学校 / 应该 / *注重* / 培养学生对科学的热爱。
 be free to do|可以自由……；有权……|Are you {c:free} {p:to} arrange your leisure time?|你 / *可以自由安排* / 自己的闲暇时间吗？
 free sb. from|使某人摆脱/免除|The center aims to {c:free} teenagers {p:from} Internet addiction.|这个中心 / 旨在 / *帮青少年戒除* / 网瘾。
@@ -287,7 +287,7 @@ get along well with|与……相处融洽|I {c:get} along well {p:with} the Gree
 during one's stay in|在……逗留/居住期间|I got along well with the Greens {p:during} my {c:stay} in America.|*在美国逗留期间* / ，我 / 与格林一家相处融洽。
 set aside|留出；搁置（时间/金钱等）|He {c:sets} {p:aside} some time every day to go over his lessons.|他 / 每天 / *留出* / 一些时间来复习功课。
 go over|复习；检查|He sets aside some time every day to {c:go} {p:over} his lessons.|他每天留出一些时间 / *复习* / 功课。
-have a gift for|对……有天赋|Does this child {c:have} a gift {p:for} learning languages?|这个孩子 / *有学习语言的天赋* / 吗？||tf:have
+have a gift for|对……有天赋|Does this child {c:have} a gift {p:for} learning languages?|这个孩子 / *有学习语言的天赋* / 吗？
 give up doing|放弃做某事|They had to {c:give} {p:up} developing the new software.|他们 / 不得不 / *放弃开发* / 新软件。
 go through hardships|经历艰难困苦|Only those who have {c:gone} {p:through} hardships understand the true meaning of life.|只有那些 / *经历过艰难困苦* / 的人 / 才能理解人生的真谛。
 take sth for granted|想当然|He just {c:took} it {p:for} granted that he would pass the exam.|他 / *想当然地认为* / 自己一定能通过考试。
@@ -302,7 +302,7 @@ can't help doing|忍不住做某事；情不自禁做某事|His mother couldn't 
 be held up|被耽搁；被阻碍|The patient's operation was not {c:held} {p:up} by the storm.|病人的手术 / 最终 / *没有被暴风雨耽搁*。
 have a negative / positive impact on|对……有负面/正面影响|Overuse of mobile phones can have a negative {c:impact} {p:on} our health.|过度使用手机 / 可能 / *对我们的健康产生负面影响*。
 hesitate to do|犹豫做某事|Don't {c:hesitate} {p:to} ask your teachers for help.|不要 / *犹豫* / 向老师求助。
-It happened that / happen to do|碰巧；恰好|It {c:happened} {p:that} they were out when I called.|我打电话时 / ，他们 / *碰巧* / 不在家。||tf:happen
+It happened that / happen to do|碰巧；恰好|It {c:happened} {p:that} they were out when I called.|我打电话时 / ，他们 / *碰巧* / 不在家。
 be poor at / not be good at|不擅长|Men are generally {c:poor} {p:at} bargaining with shopkeepers.|男性 / 通常 / *不擅长* / 和店主讨价还价。
 bargain with|与……讨价还价|Men are generally poor at {c:bargaining} {p:with} shopkeepers.|男性 / 通常不擅长 / *和店主讨价还价*。
 for lack of|由于缺乏|They had to give up the project {p:for} {c:lack} of money.|*由于缺钱* / ，他们 / 不得不 / 放弃这个项目。
@@ -334,7 +334,7 @@ follow the same pattern|千篇一律；遵循同样的模式|These novels all {c
 imagine sb. doing|想象某人做某事|You can hardly {c:imagine} Peter making a speech {p:on} the platform.|你 / 几乎无法 / *想象彼得* / 在讲台上演讲。
 unless|除非；如果不|You should remain silent {c:unless} you are invited {p:to} speak.|*除非被邀请发言* / ，否则你 / 应该保持沉默。
 remain silent / remain|保持沉默；继续保持……状态|You should {c:remain} silent {p:at} the meeting.|在会上 / 你 / 应该 / *保持沉默*。
-keep sb. informed of|让某人了解……的最新动态|The Internet {c:keeps} us informed {p:of} what is happening.|互联网 / *让我们了解* / 正在发生的事情。||tf:keep
+keep sb. informed of|让某人了解……的最新动态|The Internet {c:keeps} us informed {p:of} what is happening.|互联网 / *让我们了解* / 正在发生的事情。
 identify sb. as|将某人认定为|People {c:identified} me {p:as} an ordinary farmer's wife.|人们 / *把我认定为* / 一位普通的农妇。||tf:identify
 be intended for / be intended to do|专为……设计/使用；旨在|The dictionary is {c:intended} {p:for} children.|这本词典 / 主要 / *是专为儿童设计的*。
 impress sb. with|以……给某人留下深刻印象|The girl {c:impressed} the interviewer {p:with} her liveliness.|这个女孩 / 一开口 / *就以她的活泼给面试官留下了深刻印象*。||tf:impress
@@ -360,7 +360,7 @@ be known to sb.|为某人所知|The warm-hearted postman is {c:known} {p:to} eve
 learn from|从……中学习/吸取教训|If you can {c:learn} {p:from} failure, you can avoid repeating the same mistake.|如果你能 / *从失败中吸取教训* / ，就能避免 / 重蹈覆辙。
 lack of ... make sb. do|缺乏……导致某人……|{c:Lack} {p:of} good education made him miss the job.|缺乏良好教育 / *使他错失了这份工作*。
 miss the job / miss the chance|错失工作/机会|Lack of good education made him {c:miss} {a:the} job for which he was well qualified.|缺乏良好教育 / 使他 / *错失了* / 他完全胜任的这份工作。
-lie in|在于；取决于|The beauty of life {c:lies} {p:in} not how happy you are but how happy others are.|生活的美 / *不在于* / 你有多幸福 / ，而在于 / 别人有多幸福。||tf:lie
+lie in|在于；取决于|The beauty of life {c:lies} {p:in} not how happy you are but how happy others are.|生活的美 / *不在于* / 你有多幸福 / ，而在于 / 别人有多幸福。
 launch a campaign (to do)|发起运动（做某事）|The government has recently {c:launched} a campaign {p:to} restore law and order.|政府 / 最近 / *发起了一项运动* / 来恢复法律秩序。
 restore law and order|恢复法律秩序|The government launched a campaign to {c:restore} law and order {p:after} the riot.|骚乱之后 / ，政府发起运动 / *恢复法律秩序*。
 leave sth. on|让……保持开着/亮着|Don't {c:leave} the light {p:on} when you go out.|出门时 / 不要 / *让灯开着*。
@@ -396,14 +396,14 @@ manage to do|设法做成某事|He {c:managed} {p:to} send the tourists to the a
 in spite of|尽管；不顾|He sent the tourists to the airport in time {p:in} {c:spite} of the heavy traffic.|*尽管交通拥堵* / ，他 / 还是及时 / 把游客送到了机场。
 in time|及时；迟早|She arrived at the station just {p:in} {c:time} to catch the last train.|她 / *及时赶到车站* / ，赶上了最后一班火车。
 look up|查阅（字典等）|You needn't {c:look} {p:up} every new word you come across.|你 / 不必 / *查阅* / 遇到的每个生词。
-come across|偶然遇到/发现|Every new word you {c:come} {p:across} in reading deserves attention.|你在阅读中 / *偶然遇到的* / 每个生词 / 都值得注意。||tf:come
+come across|偶然遇到/发现|Every new word you {c:come} {p:across} in reading deserves attention.|你在阅读中 / *偶然遇到的* / 每个生词 / 都值得注意。
 what matters|重要的是；关键在于|{c:What} matters {p:to} us is not to win but to take part.|对我们来说 / *重要的是* / 不是获胜 / 而是参与。
 as long as|只要|{c:As} long {p:as} you have a dream, you may find a stage of your own.|*只要* / 你有梦想 / ，你 / 就能找到属于自己的舞台。
 make out|辨认出；看出；理解|I could hardly {c:make} {p:out} what he was saying.|我 / 几乎 / *听不清* / 他在说什么。
 be at a loss (how to do / for an answer)|不知所措；茫然|She was {p:at} a {c:loss} how to answer it.|她 / *不知所措* / ，不知道该如何回答。
 marvel at|对……感到赞叹|The scientists {c:marvel} {p:at} the plants' quick adaptation.|科学家们 / *惊叹于* / 这些植物 / 快速的适应能力。
 look down on|看不起；轻视|Teachers shouldn't {c:look} down {p:on} the students.|老师 / 不应该 / *看不起* / 学生。
-make trouble|制造麻烦|Students who {c:make} trouble occasionally {p:in} class need guidance.|偶尔 / *在课堂上捣乱* / 的学生 / 需要引导。||tf:make
+make trouble|制造麻烦|Students who {c:make} trouble occasionally {p:in} class need guidance.|偶尔 / *在课堂上捣乱* / 的学生 / 需要引导。
 mean doing|意味着做某事|Doing a worthless job {c:means} wasting our precious time {p:on} nothing.|做一份没有价值的工作 / *意味着* / 浪费我们宝贵的时间。||tf:mean
 be meant for|是为……准备的|The magazine is {c:meant} {p:for} young girls who like fashion.|这本杂志 / 主要 / *是为喜欢时尚的年轻女孩准备的*。
 be meant to do|旨在做某事|The newly-released film is {c:meant} {p:to} arouse people's concern.|这部新上映的电影 / *旨在* / 唤起人们的关注。
@@ -424,7 +424,7 @@ meet one's needs for / meet demands for|满足对……的需求|Our school is m
 make up one's mind|下定决心|We {c:made} up our minds {p:to} finish the task.|我们 / *下定决心* / 完成这项任务。||tf:make
 in memory of|为了纪念；以……的名义|He founded the charity {p:in} {c:memory} of his late wife.|他创立了这家慈善机构 / *以纪念* / 他已故的妻子。
 late|已故的（放在名词前）|The charity was set up in memory of his {c:late} wife {p:in} 2008.|这家慈善机构 / 于 2008 年 / 成立 / 以纪念他 / *已故的* / 妻子。
-motivate sb. to do|激励/促使某人做某事|What was it that {c:motivated} Xiao Wang {p:to} learn electronic engineering?|究竟是什么 / *促使小王* / 学习电子工程的？||tf:motivate
+motivate sb. to do|激励/促使某人做某事|What was it that {c:motivated} Xiao Wang {p:to} learn electronic engineering?|究竟是什么 / *促使小王* / 学习电子工程的？
 take ... by mistake|误拿某物|Someone must have {c:taken} my umbrella {p:by} mistake.|一定有人 / *误拿了* / 我的雨伞。
 must have done|肯定已经做过……|The road is so wet. It {c:must} have rained heavily {p:during} the night.|路面这么湿 / *夜里肯定下过大雨*。
 can't afford|承担不起；无法负担|He can't {c:afford} a failure like this {p:at} this stage.|现阶段 / 他 / *承受不起* / 这样的失败。
@@ -447,7 +447,7 @@ do well in|在……表现好；考得好|He {c:did} well {p:in} the mid-term ex
 There is no need for sb. to do|某人没必要做某事|There is no {c:need} {p:for} you to waste time complaining.|你 / *没必要* / 浪费时间抱怨。
 There is no doubt that|毋庸置疑……|There is no {c:doubt} {p:that} making a plan is safer.|*毋庸置疑* / ，制定计划 / 会更稳妥。
 There is no telling when/whether...|无从得知……；无法预测……|There is no {c:telling} {p:when} the digital lending service will be put into use.|*无法预测* / 数字借贷服务 / 何时会投入使用。|whether
-It occurred to sb. that / occur to sb.|某人突然想到|It {c:occurred} {p:to} me that I had left my umbrella in the cinema.|*我突然想到* / 自己把雨伞 / 落在了电影院。||tf:occur
+It occurred to sb. that / occur to sb.|某人突然想到|It {c:occurred} {p:to} me that I had left my umbrella in the cinema.|*我突然想到* / 自己把雨伞 / 落在了电影院。
 It never occurred to sb. that|某人从未想到……|It never {c:occurred} {p:to} me that Tom would be elected chairman.|*我从未想到* / 汤姆会 / 当选为主席。
 object to doing|反对做某事|None of us {c:objects} {p:to} going camping at the weekend.|我们当中 / 没有人 / *反对* / 周末去露营。
 objection to doing|反对做某事（名词形式）|His {c:objection} {p:to} going camping disappointed me.|他 / *反对去露营* / 让我 / 很失望。
@@ -456,7 +456,7 @@ be in need of|需要；有……的需要|The spare classroom is badly {p:in} {c
 be open to sb.|向……开放|The art gallery will be {c:open} {p:to} citizens for free next week.|这家美术馆 / 下周 / *将免费向市民开放*。
 for free|免费|The art gallery will be open to citizens {p:for} {c:free} next week.|这家美术馆 / 下周 / *免费* / 向市民开放。
 be out of order|出故障；失灵|The lift was {p:out} of {c:order}, so we had to walk upstairs.|电梯 / *出了故障* / ，我们只好 / 走上楼。
-keep in touch with|与……保持联系|She no longer {c:keeps} in touch {p:with} us after graduation.|毕业后 / 她 / 不再 / *与我们保持联系*。||tf:keep
+keep in touch with|与……保持联系|She no longer {c:keeps} in touch {p:with} us after graduation.|毕业后 / 她 / 不再 / *与我们保持联系*。
 suggest that ... (should do)|建议……|He {c:suggested} {p:that} we offer more courses.|他 / *建议* / 我们开设更多课程。||tf:suggest
 take notice of / take no notice|注意/无视|We can't {c:take} no notice {p:of} what he has done.|我们 / 不能 / *无视* / 他所做的一切。
 be opposed to|反对；坚决反对|My family are strongly {c:opposed} {p:to} my plan.|我的家人 / *强烈反对* / 我的计划。
@@ -466,14 +466,14 @@ owe one's success to|把成功归功于|The engineer always {c:owes} his success
 be easy to approach|平易近人|The engineer is easy to {c:approach} {p:for} advice.|这位工程师 / *平易近人* / ，向他请教很容易。
 put ... in order|把……整理好|Please {c:put} these lecture notes {p:in} order.|请 / 尽快 / *把这些讲义整理好*。
 in a mess|乱七八糟|Don't leave them {p:in} a {c:mess}.|不要 / 把它们 / *弄得乱七八糟*。
-dream of doing|梦想做某事|Little did I {c:dream} {p:of} winning the first prize.|我 / 从未 / *梦想过* / 获得一等奖。||tf:dream
+dream of doing|梦想做某事|Little did I {c:dream} {p:of} winning the first prize.|我 / 从未 / *梦想过* / 获得一等奖。
 on this occasion|在这种场合|Informal clothes are not suitable {p:on} this {c:occasion}.|*在这种场合* / ，便装 / 是不合适的。
 be suitable for / on|适合……；在某场合合适|Informal clothes are not {c:suitable} {p:on} this occasion.|便装 / *不适合* / 这种场合。|for
 get involved in|卷入；参与|Never {c:get} involved {p:in} that matter.|永远不要 / *卷入* / 那件事。
 be an obstacle to|是……的障碍|Lack of confidence is the biggest {c:obstacle} {p:to} investment.|目前 / 缺乏信心 / *是投资的最大障碍*。
 originate from|起源于；源自|The custom {c:originates} {p:from} ancient Chinese literature.|这个习俗 / *起源于* / 中国古代文学。
 gain a new life|获得新生|The old factory has {c:gained} {a:a} new life after the renovation.|这座老厂 / 改造后 / *获得了新生*。
-give sb. an opportunity to do|给某人……的机会|The annual festival {c:gives} the city an opportunity {p:to} show its unique charm.|一年一度的节日 / 再次 / *给了这座城市展示独特魅力的机会*。||tf:give
+give sb. an opportunity to do|给某人……的机会|The annual festival {c:gives} the city an opportunity {p:to} show its unique charm.|一年一度的节日 / 再次 / *给了这座城市展示独特魅力的机会*。
 meet one's needs to do|满足某人……的需求|Pop music {c:meets} young people's needs {p:to} express their feelings.|流行音乐 / 能够 / *满足年轻人表达情感的需求*。||tf:meet
 offer to do|主动提出做某事|All her neighbours {c:offer} {p:to} help her.|她的邻居们 / 都 / *主动提出* / 帮助她。
 put ... into use|投入使用|The digital lending service will be {c:put} {p:into} use next month.|数字借贷服务 / 下个月 / *将投入使用*。
@@ -505,7 +505,7 @@ in particular|特别；尤其|The economy was hit hard, with the tourism sector 
 within/beyond one's power|某人力所能及/力所不及|Helping refugees rebuild was {p:beyond} the {c:power} of a single charity organization.|帮助难民重建 / *是一家慈善机构力所不及的*。
 pick out|挑出；分辨出|She could easily {c:pick} {p:out} her own handwriting among dozens of similar essays.|在几十篇相似的文章中 / 她 / *能轻易认出自己的笔迹*。
 create/solve problems|产生/解决问题|The new software update {c:created} several problems {p:for} its users.|新的软件更新 / *给用户带来了几个问题*。||tf:create
-take great pains to do sth.|煞费苦心做某事|The author {c:took} great pains {p:to} ensure every historical detail was accurate.|作者 / *煞费苦心* / 以确保每个历史细节都准确无误。||tf:take
+take great pains to do sth.|煞费苦心做某事|The author {c:took} great pains {p:to} ensure every historical detail was accurate.|作者 / *煞费苦心* / 以确保每个历史细节都准确无误。
 be highly praised for|因……而受到高度赞扬|The film was highly {c:praised} {p:for} its realistic portrayal of rural life.|这部电影 / 因其对乡村生活的真实刻画 / *受到高度赞扬*。
 be proud of = take pride in = pride oneself on/upon|为……而感到骄傲，自豪|Her parents are extremely {c:proud} {p:of} her achievement.|她的父母 / 对她的成就 / *感到无比自豪*。
 plenty of|充足的；大量的|There is {c:plenty} {p:of} evidence to support the new theory.|*有大量证据* / 支持这一新理论。
@@ -549,13 +549,13 @@ in the long run|从长远来看|Investing in education pays off {p:in} the long 
 be resistant to|对……有抵抗力|This new strain of wheat is highly {c:resistant} {p:to} drought.|这个小麦新品种 / *对干旱有很强的抵抗力*。
 relate to|认同；理解；产生共鸣|Many young readers find it easy to {c:relate} {p:to} the protagonist's struggles.|许多年轻读者 / *很容易对主人公的挣扎产生共鸣*。
 be readily available|容易得到|Fresh produce is readily {c:available} {p:at} the local farmers' market.|新鲜农产品 / *在当地农贸市场很容易买到*。
-rob sb. of sth.|剥夺某人的……|The scandal {c:robbed} him {p:of} the public trust he had spent decades building.|这起丑闻 / *使他失去了花数十年赢得的公众信任*。||tf:rob
+rob sb. of sth.|剥夺某人的……|The scandal {c:robbed} him {p:of} the public trust he had spent decades building.|这起丑闻 / *使他失去了花数十年赢得的公众信任*。
 be recognized as|被公认为……|She is widely {c:recognized} {p:as} one of the leading experts in her field.|她 / *被公认为该领域的顶尖专家之一*。
 natural/human resources|自然/人力资源|The country is rich {p:in} natural {c:resources} but lacks advanced technology.|这个国家 / *自然资源丰富* / 但缺乏先进技术。
 in question|被提及的，讨论中的|The policy {p:in} {c:question} has sparked heated debate among economists.|经济学家们 / 就 / *这项讨论中的政策* / 展开了激烈争论。
 reaction to|对……的反应|The public's {c:reaction} {p:to} the new tax policy was largely negative.|公众 / *对新税收政策的反应* / 大多是负面的。
 hold sb. responsible for|认为某人应对……负责|The court {c:held} the manager responsible {p:for} the financial losses.|法院 / *认定这位经理应对经济损失负责*。||tf:hold
-sth. run out|某物用完，耗尽|We need to act before our limited resources {c:run} {p:out} completely.|在有限的资源 / *完全耗尽* / 之前 / 我们必须采取行动。||tf:run
+sth. run out|某物用完，耗尽|We need to act before our limited resources {c:run} {p:out} completely.|在有限的资源 / *完全耗尽* / 之前 / 我们必须采取行动。
 be reluctant to do|不情愿做|Although they were exhausted, they were {c:reluctant} {p:to} give up their experiment.|尽管他们已经筋疲力尽 / *却仍不愿放弃实验*。
 be of good/poor quality|质量好/差|Customers complained that several products were {p:of} poor {c:quality}.|顾客投诉说 / *有些产品的质量很差*。
 be rich in|富含……|This area is {c:rich} {p:in} natural resources, especially coal and iron ore.|这个地区 / *自然资源丰富* / ，尤其是煤和铁矿石。
@@ -586,7 +586,7 @@ give rise to|引起；使发生|Rapid urbanisation has given {c:rise} {p:to} man
 facial recognition|面部识别|The airport now uses facial {c:recognition} technology {p:to} speed up security checks.|机场 / 现在使用 / *面部识别技术* / 来加快安检速度。
 with respect to|关于……|Several departments have raised concerns {p:with} {c:respect} to the budget.|若干部门 / *就预算问题* / 提出了担忧。
 be relevant to|与……有关|This issue is highly {c:relevant} {p:to} the future development of the industry.|这个问题 / *与这个行业的未来发展密切相关*。
-rule out|把……排除在外|Investigators have not yet {c:ruled} {p:out} the possibility of foul play.|调查人员 / 尚未 / *排除犯罪的可能性*。||tf:rule
+rule out|把……排除在外|Investigators have not yet {c:ruled} {p:out} the possibility of foul play.|调查人员 / 尚未 / *排除犯罪的可能性*。
 or rather|更确切些|He was annoyed, {p:or} {c:rather}, deeply disappointed by the outcome.|他对结果感到恼火 / *更确切地说* / 是深感失望。
 refer to|参考，查阅；提及，涉及；指的是|If you don't know how to sort the household wastes, you'd better {c:refer} {p:to} a relevant website.|如果你不知道如何给生活垃圾分类 / 你最好 / *查阅一下相关网站*。
 out of the question|不可能|Given the current budget, a luxury holiday is out {p:of} the {c:question}.|考虑到目前的预算 / 奢侈的假期 / *是不可能的*。
@@ -662,14 +662,14 @@ be subjected to|遭受；服从于|Workers in the factory were {c:subjected} {p:
 sort out|把……分类，整理；拣出，挑选|It took her an entire afternoon to {c:sort} {p:out} all the old documents.|她 / 花了整整一个下午 / *把那些旧文件整理出来*。
 behind the scenes|在幕后；秘密地|Dozens of volunteers worked tirelessly {p:behind} the {c:scenes} to organise the event.|几十名志愿者 / *在幕后不辞辛劳地筹办活动*。
 suspend schooling|休学|He had to {c:suspend} schooling {p:for} a year due to a serious illness.|由于重病 / 他不得不 / *休学一年*。
-shrug off|对……不屑一顾|She simply {c:shrugged} {p:off} the criticism and continued with her plan.|她 / 只是 / *对批评一笑置之* / ，继续按自己的计划行事。||tf:shrug
+shrug off|对……不屑一顾|She simply {c:shrugged} {p:off} the criticism and continued with her plan.|她 / 只是 / *对批评一笑置之* / ，继续按自己的计划行事。
 be set in stone|已定的，不可改变的|The schedule is not {c:set} {p:in} stone and may change depending on circumstances.|这个日程 / *并非一成不变* / 可能会视情况而调整。
 in (good)/out of shape|身体状况良好/不佳|Years of regular training have kept him {p:in} great {c:shape}.|多年的规律锻炼 / *使他保持了良好的体形*。
 on the spot|在现场；当场|The reporter was {p:on} the {c:spot} when the incident occurred.|事件发生时 / 这位记者 / *就在现场*。
 shoot up|（价格或数量等）暴涨，猛增|Housing prices in the city have {c:shot} {p:up} dramatically over the past decade.|这座城市的房价 / 在过去十年间 / *大幅飙升*。
 have a say in|在……上有发言权，决定权|Employees should have a {c:say} {p:in} decisions that directly affect their work.|员工 / 在直接影响自己工作的决策上 / *应该有发言权*。
 sink in|完全被理解|It took a while for the news of his promotion to really {c:sink} {p:in}.|他升职的消息 / *过了一阵子才真正被接受*。
-follow suit|仿效别人|Once one airline cut prices, its competitors quickly {c:followed} suit {p:in} order to keep their customers.|一家航空公司降价后 / *竞争对手们纷纷效仿*。||tf:follow
+follow suit|仿效别人|Once one airline cut prices, its competitors quickly {c:followed} suit {p:in} order to keep their customers.|一家航空公司降价后 / *竞争对手们纷纷效仿*。
 shelf life|（食品等的）货架期；保存期|Canned food usually has a long shelf {c:life} {p:without} refrigeration.|罐头食品通常 / *不需要冷藏也有很长的保质期*。
 make sense of|理解……|It is hard to make {c:sense} {p:of} his confusing explanation.|他含糊不清的解释 / *很难让人理解*。
 straight away|立刻|Please contact the support team {c:straight} {p:away} if you encounter any problems.|如果你遇到任何问题 / *请立刻联系支持团队*。
@@ -677,10 +677,10 @@ tempt sb. to do|吸引、引诱某人做|Many companies {c:tempt} consumers {p:t
 a thirst for knowledge|如饥似渴的求知欲|Even at eighty, she still maintained a genuine {c:thirst} {p:for} knowledge.|即使到了八十岁 / 她仍然保持着 / *对知识的强烈渴望*。
 get in touch with sb.|与某人取得联系|It is fast and convenient for us to keep in {c:touch} {p:with} friends by mobile phone.|用手机 / *与朋友保持联系* / 既快捷又方便。
 the target audience/group|目标观众/群体|The advertising campaign was aimed at {a:a} younger target {c:audience}.|这场广告宣传活动 / *针对较年轻的目标受众*。
-turn down|拒绝|She {c:turned} {p:down} the job offer because the salary was too low.|她 / *拒绝了那份工作邀请* / 因为薪水太低。||tf:turn
+turn down|拒绝|She {c:turned} {p:down} the job offer because the salary was too low.|她 / *拒绝了那份工作邀请* / 因为薪水太低。
 ahead of / behind the times|走在时代前面/落后于时代|Their marketing strategy is far {c:behind} the times {p:in} many respects.|他们的营销策略 / *在很多方面远远落后于时代*。
 theme song/music/park|主题歌/音乐/公园|The film's {c:theme} song became an instant hit {p:on} streaming platforms.|这部电影的 / *主题歌* / 立刻在流媒体平台上走红。
-take off|起飞；突然成功|Her online business really {c:took} {p:off} after she started using social media.|她开始使用社交媒体后 / *她的网店生意真的腾飞了*。||tf:take
+take off|起飞；突然成功|Her online business really {c:took} {p:off} after she started using social media.|她开始使用社交媒体后 / *她的网店生意真的腾飞了*。
 take turns to do sth. = do sth. by turns|轮流做某事|The siblings {c:took} turns {p:to} look after their elderly grandfather.|兄弟姐妹们 / *轮流照顾年迈的祖父*。||tf:take
 give a second thought to|重新考虑|He never gave a second {c:thought} {p:to} the risks involved in the investment.|他从未 / *重新考虑这项投资的风险*。
 tea ceremony|茶道|Visitors were invited to experience a traditional Japanese tea {c:ceremony} {p:at} the cultural festival.|游客们受邀 / *在文化节上体验传统的日本茶道*。
@@ -691,7 +691,7 @@ on a tour of/round/around|游览，参观；在（某地）巡回演出（或比
 thanks to|由于，幸亏|Our commute to work now takes only twenty minutes, {c:thanks} {p:to} the new bridge.|*多亏了新桥* / 现在上班通勤只需二十分钟。
 two years ahead of time|提前两年|The bridge was completed two years {c:ahead} {p:of} time, much to everyone's surprise.|这座桥 / *提前两年完工* / ，令所有人惊喜。
 be trapped in|被困在……|Hundreds of travellers were {c:trapped} {p:in} the mountains by the sudden snowstorm.|数百名旅客 / *被突如其来的暴风雪困在山中*。
-take to sb./sth. / doing|喜欢上……/养成做……的习惯|She quickly {c:took} {p:to} her new colleagues and felt at home in the office.|她 / *很快喜欢上了新同事* / ，在办公室里感到很自在。||tf:take
+take to sb./sth. / doing|喜欢上……/养成做……的习惯|She quickly {c:took} {p:to} her new colleagues and felt at home in the office.|她 / *很快喜欢上了新同事* / ，在办公室里感到很自在。
 table manners|餐桌礼仪|The lecture {p:on} table {c:manners} is intended to help students make a good impression at formal dinners.|这场 / *餐桌礼仪* / 讲座 / 旨在帮助学生在正式晚宴上留下好印象。
 mother tongue|母语|Although fluent in English, she still dreams {p:in} her mother {c:tongue}.|尽管英语流利 / *她做梦时仍然用母语*。
 a stone's throw away|一箭之遥；一步之遥|A basketball court is just {a:a} stone's {c:throw} away from the dormitory.|篮球场 / *离宿舍只有一步之遥*。
@@ -715,7 +715,7 @@ fill/pull one's tooth|补牙/拔牙|The dentist recommended pulling the damaged 
 as to the matter|至于这件事|The committee will make a decision next week {p:as} to the {c:matter}.|*至于这件事* / 委员会将于下周作出决定。
 take up|开始从事；占去（地方、时间、注意力等）|Many retirees {c:take} {p:up} new hobbies such as painting or gardening.|许多退休人员 / *开始培养新的爱好* / ，比如绘画或园艺。||tf:take
 break down|出故障；（身体、精神）垮掉；崩溃；分解|Our car {c:broke} {p:down} on the way to the airport.|我们的车 / 在去机场的路上 / *抛锚了*。||tf:break
-threaten to do|威胁说要……|The company {c:threatened} {p:to} sue if the contract terms were not honoured.|该公司 / *威胁说要起诉* / 除非合同条款得到履行。||tf:threaten
+threaten to do|威胁说要……|The company {c:threatened} {p:to} sue if the contract terms were not honoured.|该公司 / *威胁说要起诉* / 除非合同条款得到履行。
 train sb. to do sth.|训练、培养某人做某事|The coach {c:trained} the young athletes {p:to} compete at an international level.|教练 / *训练年轻运动员参加国际比赛*。||tf:train
 resist the temptation of sth. / to do|抵制……的诱惑|It is a difficult problem for high school students whether they can {c:resist} the temptation {p:of} online games.|中学生能否 / *抵制网络游戏的诱惑* / 是一个难题。
 reach/achieve the target|达成目标|The sales team managed to {c:achieve} their annual target {p:in} spite of the market slowdown.|销售团队 / *尽管市场低迷，仍达成了年度目标*。
@@ -768,7 +768,7 @@ a wealth of|丰富的，大量的|The museum holds a {c:wealth} {p:of} artefacts
 not ... until|直到……才……|We will {c:not} be able to beat the opponents {p:until} we work together.|*直到我们齐心协力* / 才能打败对手。
 be wide open/awake|大开着/大醒着|She lay {c:wide} awake long {p:after} midnight, unable to stop thinking.|午夜过后很久 / *她仍然毫无睡意* / ，思绪停不下来。
 waiting room|候诊室；候车室|Dozens of passengers were seated {p:in} the crowded waiting {c:room}.|几十名乘客 / *坐在拥挤的候车室里*。
-use up|用完，耗尽|The team {c:used} {p:up} all their resources before the project was even halfway done.|项目还没完成一半 / 团队 / *就用完了所有资源*。||tf:use
+use up|用完，耗尽|The team {c:used} {p:up} all their resources before the project was even halfway done.|项目还没完成一半 / 团队 / *就用完了所有资源*。
 work out|计算出，弄清楚，想出|It took the engineers months to {c:work} {p:out} a solution to the design flaw.|工程师们花了几个月 / *才想出解决设计缺陷的办法*。
 wearable technology|可穿戴技术|Wearable {c:technology} has made it easier than ever {p:to} monitor personal health.|*可穿戴技术* / 使监测个人健康状况变得比以往更容易。
 in one's view = from one's point of view|依某人看来|Reading classics is still worthwhile in the digital age, {p:in} my {c:view}.|*依我看来* / 在数字时代阅读经典仍然很有价值。
