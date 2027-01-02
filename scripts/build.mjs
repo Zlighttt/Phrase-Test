@@ -104,18 +104,21 @@ lines.forEach((rawLine, idx) => {
   // 第 6 字段标记：tf:原形 = 句中无明显时态提示，形式② 核心词填空接受该动词的各时态/人称变体
   // （如 live a simple/rich life 句中的 lived，填 lives / live / living 也算对）
   const flags = flagRaw ? flagRaw.split(',').map((s) => s.trim()).filter(Boolean) : [];
-  let tfLemma = '';
+  const tfLemmas = [];
   flags.forEach((f) => {
     const m = f.match(/^tf:([a-z]+)$/);
     if (!m) errors.push(`第 ${lineNo} 行（${phrase}）：未知标记 "${f}"（应写作 tf:动词原形）`);
-    else tfLemma = m[1];
+    else tfLemmas.push(m[1]);
   });
-  const tenseFree = !!tfLemma;
+  const tenseFree = tfLemmas.length > 0;
   let tfForms = null;
   if (tenseFree) {
-    tfForms = formsOfLemma(tfLemma);
-    if (tfForms.indexOf(core.toLowerCase()) < 0) {
-      errors.push(`第 ${lineNo} 行（${phrase}）：tf 原形 "${tfLemma}" 的形态 [${tfForms.join(', ')}] 不含句中核心词 "${core}"`);
+    const set = new Set();
+    tfLemmas.forEach((l) => formsOfLemma(l).forEach((f) => set.add(f)));
+    tfForms = [...set].sort();
+    const coreFirst = core.split('/')[0].toLowerCase();
+    if (tfForms.indexOf(coreFirst) < 0) {
+      errors.push(`第 ${lineNo} 行（${phrase}）：tf 原形 "${tfLemmas.join(', ')}" 的形态 [${tfForms.join(', ')}] 不含句中核心词 "${coreFirst}"`);
     }
   }
 

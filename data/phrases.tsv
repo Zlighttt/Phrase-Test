@@ -7,7 +7,7 @@
 # 自动规则：若 {p:...} 挖的词不在词组名中（如 appreciate doing 里顺带出现的 with），该条只考 ③→② 两关，省去形式①。
 #
 # 以下为全部词组（按两份扫描件顺序收录，共 817 条）
-be / go against|反对；与……背道而驰|He {c:went} {p:against} his parents' wishes and became an artist.|他 / *违背了父母的意愿* / ，成为了一名艺术家。
+be / go against|反对；与……背道而驰|He {c:went/was} {p:against} his parents' wishes and became an artist.|他 / *违背了父母的意愿* / ，成为了一名艺术家。
 apply ... to ...|将……运用于……|You should {c:apply} what you have learned in class {p:to} practice.|你应该 / 把课堂上所学到的知识 / *运用于* / 实践活动。
 apply to sb. for sth.|向某人申请某物|He {c:applied} {p:to} the company for a position.|他 / *向这家公司申请* / 了一个职位。||tf:apply
 apply to ...|适用于|This law doesn't {c:apply} {p:to} everyone.|这项法律 / 并不 / *适用于* / 每个人。
@@ -63,7 +63,7 @@ belong to|属于|Honor {c:belongs} {p:to} those who face up to difficulties.|荣
 be bad for|对……有害|Some side effects may be {c:bad} {p:for} one's health.|某些副作用 / 可能 / *对健康有害*。
 be a barrier to|是……的障碍|Lack of confidence is a psychological {c:barrier} {p:to} success.|缺乏自信 / 往往 / *是成功的心理障碍*。
 It is (generally) believed that|人们（普遍）认为|It is generally {c:believed} {p:that} smoking does harm to health.|人们 / *普遍认为* / 吸烟对健康有害。
-bear / keep in mind that|牢记|{c:Bear} {p:in} mind that when in Rome, do as the Romans do.|请 / *牢记* / “入乡随俗”这个道理。
+bear / keep in mind that|牢记|{c:Bear/keep} {p:in} mind that when in Rome, do as the Romans do.|请 / *牢记* / “入乡随俗”这个道理。
 pay attention to|注意；关注|We must {c:pay} special attention {p:to} saving resources.|我们 / 必须 / *重视* / 节约资源。
 bother to do|费心做某事|Lots of people don't {c:bother} {p:to} go through a marriage ceremony.|很多人 / 懒得 / *费心去举办* / 结婚典礼。
 benefit from|从……中受益|I {c:benefit} a lot {p:from} the experience of working as a volunteer.|我 / 从做志愿者的经历中 / *获益良多*。
@@ -437,7 +437,7 @@ make a decision|做决定|Please {c:make} {a:a} decision as early as possible.|�
 make every effort to do|竭力做某事|Our school is {c:making} every effort {p:to} meet students' demands.|我们学校 / 正 / *竭尽全力* / 满足学生的需求。
 make an effort to do|努力做某事|The experts are {c:making} an effort {p:to} improve the textbooks.|专家们 / 正在 / *努力* / 改进教材。
 make contributions to|为……做贡献|They long to {c:make} their own contributions {p:to} the community.|他们 / 渴望 / *为社区做出自己的贡献*。
-sth matters / counts|重要；起作用|It is not the result but the learning process that {c:matters} {p:in} the end.|最终 / *重要的是* / 学习的过程 / 而不是结果。
+sth matters / counts|重要；起作用|It is not the result but the learning process that {c:matters/counts} {p:in} the end.|最终 / *重要的是* / 学习的过程 / 而不是结果。
 no matter how|无论多么……|No {c:matter} {p:how} rich it is, no country can afford the waste of talents.|*无论多么* / 富有 / ，任何国家 / 都承受不起 / 人才的浪费。
 keep pace with the times|与时俱进|To keep {c:pace} {p:with} the times, the experts are making an effort.|为了 / *与时俱进* / ，专家们 / 正在不断努力。
 be a must (for sb. to do)|（对某人来说）是必须的|It is a {c:must} {p:for} you to analyze its feasibility.|对你来说 / 分析其可行性 / *是必须的*。
@@ -482,7 +482,7 @@ disabled from birth|生来就有残疾|He was {c:disabled} {p:from} birth.|不�
 feel frustrated|感到沮丧|He never {c:felt} frustrated {p:after} failures.|失败后 / 他 / 从未 / *感到沮丧*。
 live alone|独居|She {c:lives} alone {p:with} no relatives or friends nearby.|她 / *独自生活* / ，身边没有亲戚朋友。
 protect ... from|保护……免受……|Sunscreen helps {c:protect} the skin {p:from} harmful ultraviolet rays.|防晒霜 / 有助于 / *保护皮肤免受有害紫外线的伤害*。
-as planned/arranged/required|按照计划/安排/要求|The construction project proceeded exactly {p:as} {c:planned}, without major delays.|该建设项目 / 完全 / *按计划进行* / ，没有出现重大延误。
+as planned/arranged/required|按照计划/安排/要求|The construction project proceeded exactly {p:as} {c:planned/arranged/required}, without major delays.|该建设项目 / 完全 / *按计划进行* / ，没有出现重大延误。
 realize/achieve one's full potential = fulfill one's potential|充分发挥某人的潜力|The school strives to treat students as individuals and to help each one {p:to} realize their full {c:potential}.|学校 / 力求把学生当作独立的个体 / *帮助每个人充分发挥自己的潜力*。
 without (one's) permission|未经许可；擅自|He entered the laboratory {p:without} the supervisor's {c:permission}.|他 / *未经主管许可* / 就进入了实验室。
 in the process of|在……的过程中|The company is currently {p:in} the {c:process} of restructuring its management team.|该公司 / 目前 / *正处于管理层重组的过程中*。
@@ -594,7 +594,7 @@ in every respect = in all respects|在各方面|The new design is, {p:in} every 
 in (within)/out of range|在可及的范围内/外|The signal tower can transmit data to devices {p:within} a five-kilometre {c:range}.|这座信号塔 / *可以向五公里范围内的设备传输数据*。|in
 run into|（使）撞车；偶然碰见；遭遇（困难等）|We {c:ran} {p:into} several unexpected difficulties during the construction process.|在施工过程中 / 我们 / *遇到了几个意想不到的困难*。||tf:run
 with regard to|关于……|The committee will meet again next week {p:with} {c:regard} to the proposal.|委员会 / 将于下周再次开会 / *就这项提议* / 进行讨论。
-raw materials/data|原料/原始数据|The factory imports most of its raw {c:materials} {p:from} overseas suppliers.|这家工厂 / *大部分原料都从海外供应商进口*。
+raw materials/data|原料/原始数据|The factory imports most of its raw {c:materials/data} {p:from} overseas suppliers.|这家工厂 / *大部分原料都从海外供应商进口*。
 relative to|与……相比；关于|House prices in this city are extremely high {c:relative} {p:to} average income.|这座城市的房价 / *相对于平均收入来说非常高*。
 as a rule|通常|The library closes earlier on public holidays, {p:as} a {c:rule}.|*通常* / 图书馆在公共假日会提前关闭。
 beyond recognition|无法辨认|The old building had been renovated {p:beyond} {c:recognition}.|这座老建筑 / 经过翻修 / *已经认不出来了*。
@@ -608,7 +608,7 @@ see sb. off|为某人送行|His parents went to the airport to {c:see} him {p:of
 smooth the way/path|铺平道路，消除障碍|The new agreement is expected to {c:smooth} {a:the} way for future cooperation.|这项新协议 / 有望 / *为未来的合作铺平道路*。
 have a full/heavy/tight schedule|日程安排得很满/紧张|As a busy executive, she always has {a:a} tight {c:schedule} throughout the week.|作为一名繁忙的高管 / 她 / *一周到头的日程总是排得满满的*。
 stand out|突出，引人注目，脱颖而出|Her unique design helped the product {c:stand} {p:out} in a crowded market.|她独特的设计 / *使产品在拥挤的市场中脱颖而出*。
-feel sympathy/pity for|同情|Everyone felt great {c:sympathy} {p:for} the victims of the disaster.|每个人 / *都对灾难的受害者深表同情*。
+feel sympathy/pity for|同情|Everyone felt great {c:sympathy/pity} {p:for} the victims of the disaster.|每个人 / *都对灾难的受害者深表同情*。
 take ... seriously|认真对待……|Companies must take customer feedback {c:seriously} {p:before} making any changes to their products.|企业在对产品做任何改动之前 / *必须认真对待客户的反馈*。
 specialize in|专门研究，专攻；专门从事，专营|This law firm {c:specialises} {p:in} intellectual property disputes.|这家律师事务所 / *专门处理知识产权纠纷*。
 at first sight|乍一看|The two paintings looked almost identical {p:at} first {c:sight}.|这两幅画 / *乍一看几乎一模一样*。
@@ -676,7 +676,7 @@ straight away|立刻|Please contact the support team {c:straight} {p:away} if yo
 tempt sb. to do|吸引、引诱某人做|Many companies {c:tempt} consumers {p:to} buy their products through false ads.|许多公司 / *用虚假广告引诱消费者购买产品*。
 a thirst for knowledge|如饥似渴的求知欲|Even at eighty, she still maintained a genuine {c:thirst} {p:for} knowledge.|即使到了八十岁 / 她仍然保持着 / *对知识的强烈渴望*。
 get in touch with sb.|与某人取得联系|It is fast and convenient for us to keep in {c:touch} {p:with} friends by mobile phone.|用手机 / *与朋友保持联系* / 既快捷又方便。
-the target audience/group|目标观众/群体|The advertising campaign was aimed at {a:a} younger target {c:audience}.|这场广告宣传活动 / *针对较年轻的目标受众*。
+the target audience/group|目标观众/群体|The advertising campaign was aimed at {a:a} younger target {c:audience/group}.|这场广告宣传活动 / *针对较年轻的目标受众*。
 turn down|拒绝|She {c:turned} {p:down} the job offer because the salary was too low.|她 / *拒绝了那份工作邀请* / 因为薪水太低。
 ahead of / behind the times|走在时代前面/落后于时代|Their marketing strategy is far {c:behind} the times {p:in} many respects.|他们的营销策略 / *在很多方面远远落后于时代*。
 theme song/music/park|主题歌/音乐/公园|The film's {c:theme} song became an instant hit {p:on} streaming platforms.|这部电影的 / *主题歌* / 立刻在流媒体平台上走红。
@@ -699,7 +699,7 @@ think twice (about/before ...)|再三考虑|You should {c:think} twice {p:before
 have/get a taste of|体验；领略|You can get a {c:taste} {p:of} the ancient life through this cultural trip.|通过这次文化之旅 / *你可以领略古代生活*。
 take the trouble to do|费神做，不辞劳苦地去做|He {c:took} the trouble {p:to} write a personal letter to every single client.|他 / *不辞劳苦地给每位客户写了亲笔信*。||tf:take
 since then|从那时起至今|He moved abroad in 2018, and he has not returned home {p:since} {c:then}.|他2018年移居国外 / *从那时起就再没回过家*。
-at any time/moment|随时|The weather here can change dramatically {p:at} any {c:moment}.|这里的天气 / *随时都可能发生剧烈变化*。
+at any time/moment|随时|The weather here can change dramatically {p:at} any {c:moment/time}.|这里的天气 / *随时都可能发生剧烈变化*。
 turning point|转折点|Winning that match became a turning {c:point} {p:in} her tennis career.|赢得那场比赛 / 成为 / *她网球生涯的转折点*。
 in one's teens|在十几岁时|She began writing poetry {p:in} her {c:teens} and has continued ever since.|*在十几岁时* / 她就开始写诗 / 并一直坚持至今。
 top the list (of ...)|位居（……的）榜首|This restaurant has {c:topped} the list {p:of} best dining spots for three years in a row.|这家餐厅 / 连续三年 / *位居最佳餐厅榜首*。
@@ -718,8 +718,8 @@ break down|出故障；（身体、精神）垮掉；崩溃；分解|Our car {c:
 threaten to do|威胁说要……|The company {c:threatened} {p:to} sue if the contract terms were not honoured.|该公司 / *威胁说要起诉* / 除非合同条款得到履行。
 train sb. to do sth.|训练、培养某人做某事|The coach {c:trained} the young athletes {p:to} compete at an international level.|教练 / *训练年轻运动员参加国际比赛*。||tf:train
 resist the temptation of sth. / to do|抵制……的诱惑|It is a difficult problem for high school students whether they can {c:resist} the temptation {p:of} online games.|中学生能否 / *抵制网络游戏的诱惑* / 是一个难题。
-reach/achieve the target|达成目标|The sales team managed to {c:achieve} their annual target {p:in} spite of the market slowdown.|销售团队 / *尽管市场低迷，仍达成了年度目标*。
-ask/look for trouble|自我麻烦，自讨苦吃，自寻烦恼|Driving without insurance is simply {c:asking} {p:for} trouble.|没有保险就开车 / *简直是自找麻烦*。
+reach/achieve the target|达成目标|The sales team managed to {c:achieve/reach} their annual target {p:in} spite of the market slowdown.|销售团队 / *尽管市场低迷，仍达成了年度目标*。
+ask/look for trouble|自我麻烦，自讨苦吃，自寻烦恼|Driving without insurance is simply {c:asking/looking} {p:for} trouble.|没有保险就开车 / *简直是自找麻烦*。
 team work|团队合作|Strong team {c:work} is essential {p:for} the success of most projects.|*强大的团队合作* / 对大多数项目的成功至关重要。
 for the time being|暂时|We have decided to postpone the launch {p:for} the {c:time} being.|我们已经决定 / *暂时推迟发布*。
 be on track = be on the right track|步入正轨|After months of difficulty, the company's finances are finally back {p:on} {c:track}.|经历几个月的困难之后 / *公司的财务终于重回正轨*。
@@ -756,7 +756,7 @@ in no time|立刻|The repair team fixed the issue {p:in} no {c:time}.|维修团�
 give way to|让位于，被……取代|Old printing methods have gradually given {c:way} {p:to} digital publishing.|旧的印刷方法 / *逐渐被数字出版所取代*。
 against one's will|违背自己的意愿，违心|He signed the agreement {p:against} his {c:will}, fearing the consequences of refusing.|他 / *违背自己的意愿* / 签了协议，因为害怕拒绝的后果。
 people from all walks of life|各行各业的人|The charity event attracted people {p:from} all {c:walks} of life.|这场慈善活动 / *吸引了来自各行各业的人*。
-come into view/sight|进入视野|The lighthouse slowly came {p:into} {c:view} as the boat approached the coast.|小船靠近海岸时 / *灯塔慢慢进入了视野*。
+come into view/sight|进入视野|The lighthouse slowly came {p:into} {c:view/sight} as the boat approached the coast.|小船靠近海岸时 / *灯塔慢慢进入了视野*。
 urge sb. to do|敦促，催促某人做|The police {c:urged} drivers {p:to} avoid the frozen bridge.|警方 / *敦促司机避开结冰的大桥*。||tf:urge
 volunteer to do|自愿做|Several students {c:volunteered} {p:to} help organise the charity sale.|几名学生 / *自愿帮忙筹办慈善义卖*。||tf:volunteer
 whether ... or ...|无论是……还是……（作状语）|{c:Whether} at home {p:or} abroad, we always feel proud of being Chinese.|*无论在国内还是国外* / 我们总是为身为中国人而自豪。
@@ -773,7 +773,7 @@ work out|计算出，弄清楚，想出|It took the engineers months to {c:work}
 wearable technology|可穿戴技术|Wearable {c:technology} has made it easier than ever {p:to} monitor personal health.|*可穿戴技术* / 使监测个人健康状况变得比以往更容易。
 in one's view = from one's point of view|依某人看来|Reading classics is still worthwhile in the digital age, {p:in} my {c:view}.|*依我看来* / 在数字时代阅读经典仍然很有价值。
 have a ... understanding of|对……有……的理解、了解|He has a deep {c:understanding} {p:of} the historical background of the region.|他 / *对这个地区的历史背景有很深的了解*。
-weigh/balance advantages against disadvantages|权衡利弊|Before making the decision, the board carefully {c:weighed} the advantages {p:against} the disadvantages.|做出决定之前 / 董事会 / *仔细权衡了利弊*。||tf:weigh
+weigh/balance advantages against disadvantages|权衡利弊|Before making the decision, the board carefully {c:weighed/balanced} the advantages {p:against} the disadvantages.|做出决定之前 / 董事会 / *仔细权衡了利弊*。||tf:weigh,tf:balance
 warn sb. of / to do / that|警告某人……|The police {c:warn} the citizens not {p:to} make friends on the Internet in case they are cheated.|警方 / *警告市民不要在网上交友* / 以免上当受骗。
 than usual|比平常更……|Traffic was much heavier {p:than} {c:usual} due to the road closure.|由于道路封闭 / *交通比平常拥堵得多*。
 put ... into words|用言语表达……|What he really cared about was the happiness of his family, though he found it hard to {c:put} it {p:into} words.|他真正关心的是家人的幸福 / 虽然他发现 / *很难用言语表达出来*。
@@ -786,7 +786,7 @@ will power|意志力，毅力|It takes tremendous will {c:power} {p:to} give up 
 on weekdays|在工作日，在平日|The library opens earlier {p:on} {c:weekdays} than on weekends.|图书馆 / *在工作日比周末开门早*。
 for a while|一会儿|He paused {p:for} a {c:while} before answering the difficult question.|他 / *停顿了一会儿* / 才回答这个难题。
 wash up / wash the dishes|洗餐具|After dinner, the children took turns to {c:wash} {p:up}.|晚饭后 / 孩子们 / *轮流洗碗*。
-ultimate goal/aim/objective/target|最终目标|The ultimate {c:goal} {p:of} the research project is to develop a more effective vaccine.|*这个研究项目的最终目标* / 是研发出更有效的疫苗。
+ultimate goal/aim/objective/target|最终目标|The ultimate {c:goal/aim/objective/target} {p:of} the research project is to develop a more effective vaccine.|*这个研究项目的最终目标* / 是研发出更有效的疫苗。
 gain (put on) / lose weight|增肥/减肥|He has been trying to lose {c:weight} {p:through} diet and regular exercise.|他一直试图 / *通过节食和规律锻炼来减肥*。
 vote for/against|投票赞成/反对|The majority of shareholders {c:voted} {p:against} the proposed merger.|大多数股东 / *投票反对这项拟议中的合并*。||tf:vote
 way of learning/thinking/traveling|学习/思维/旅行方式|Travelling by train is a relaxing {c:way} {p:of} seeing the country.|乘火车旅行 / 是一种 / *轻松的旅行方式*。

@@ -75,7 +75,8 @@
     const coreM = raw.t.match(/\{c:([^}]+)\}/);
     const prepM = raw.t.match(/\{p:([^}]+)\}/);
     const artM = raw.t.match(/\{a:([^}]+)\}/);
-    const core = coreM ? coreM[1] : '';
+    const coreFull = coreM ? coreM[1] : '';
+    const core = coreFull.split('/')[0];
     const prep = prepM ? prepM[1] : '';
     const art = artM ? artM[1] : '';
     const chunks = raw.z.map(function (c) {
@@ -124,7 +125,7 @@
       letter: raw.l,
       template: raw.t,
       core: core,
-      coreAlts: core.toLowerCase().split('/').map(function (s) { return s.trim(); }),
+      coreAlts: coreFull.toLowerCase().split('/').map(function (s) { return s.trim(); }),
       prep: prep,
       prepAlts: prepAlts,
       multi: multi,
@@ -138,7 +139,7 @@
       chunks: chunks,
       targetIdx: targetIdx,
       zhFull: chunks.map(function (c) { return c.text; }).join(''),
-      fullSentence: raw.t.replace(/\{c:([^}]+)\}/g, '$1').replace(/\{p:([^}]+)\}/g, '$1').replace(/\{a:([^}]+)\}/g, '$1')
+      fullSentence: raw.t.replace(/\{c:([^}]+)\}/g, function (_, v) { return v.split('/')[0]; }).replace(/\{p:([^}]+)\}/g, '$1').replace(/\{a:([^}]+)\}/g, '$1')
     };
   });
 
@@ -413,6 +414,7 @@
             '<li>每个词组独立计数：依次通过 <b>③ 语义判断 → ② 核心词填空 → ① 选词填空</b>（普通过考介词，带定冠词的词组考冠词 the/a/an/不填，有多个并列写法的词组考「选出全部正确写法」的多选题），连续答对满 3 次（掌握度 3）才算掌握。</li>' +
             '<li>少数词组本身既没有介词也没有冠词可考（如 lose heart、make progress），这类词组<b>省去形式 ①</b>，只考 <b>③ → ②</b> 两关，通过即掌握。</li>' +
             '<li>形式 ② 的例句若<b>没有任何时态提示</b>（无 yesterday / every day / will 等时间词、频率词或助动词，句中其他谓语也没暗示时态，如 She ... and felt 已表明是过去），核心词按该动词的其它时态或人称形式填写<b>也算对</b>（如 lived 填 lives / live / living 均可）。</li>' +
+            '<li>词组名里核心词本身有斜杠并列写法（如 bear / keep in mind that、reach/achieve the target）时，形式 ② 填<b>另一种写法也算对</b>（如 Keep in mind that… 判对）。</li>' +
             '<li>新词组不断从队列进入，练过的词组会<b>随机穿插</b>其中再次出现；同一个词组两次出现之间至少间隔 <b>4 道题</b>。</li>' +
             '<li>任何一步答错，该词组掌握度<b>清零</b>，重新排队并从形式 ③ 开始。</li>' +
             '<li>不设错题本：词表只分「已掌握」和「未掌握」，可随时导出 Word。</li>' +
@@ -632,7 +634,12 @@
       }
       let answerLine = '';
       if (good && form === 2 && cur.typed && cur.typed.trim().toLowerCase() !== String(ph.core).toLowerCase()) {
-        answerLine = '<div class="fb-ans">该句没有时态提示：你填的 <b>' + esc(cur.typed.trim()) + '</b> 属于时态变体，也算对（例句参考形式：<b>' + esc(ph.core) + '</b>）</div>';
+        const typedL = cur.typed.trim().toLowerCase();
+        if (ph.coreAlts.indexOf(typedL) >= 0) {
+          answerLine = '<div class="fb-ans">该词组核心词有并列写法：你填的 <b>' + esc(cur.typed.trim()) + '</b> 也算对（例句用的是：<b>' + esc(ph.core) + '</b>）</div>';
+        } else if (ph.tfForms) {
+          answerLine = '<div class="fb-ans">该句没有时态提示：你填的 <b>' + esc(cur.typed.trim()) + '</b> 属于时态变体，也算对（例句参考形式：<b>' + esc(ph.core) + '</b>）</div>';
+        }
       }
       if (!good) {
         if (form === 2) answerLine = '<div class="fb-ans">正确答案：<b>' + esc(ph.core) + '</b>' + (cur.typed ? '（你填的是：' + esc(cur.typed) + '）' : '') + '</div>';
