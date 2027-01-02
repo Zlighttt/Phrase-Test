@@ -6,7 +6,7 @@
 # 中文分块：用 / 分隔语义块，用 *...* 标出词组所表达的目标语义块（有且仅有一块）。
 # 自动规则：若 {p:...} 挖的词不在词组名中（如 appreciate doing 里顺带出现的 with），该条只考 ③→② 两关，省去形式①。
 #
-# 以下为全部词组（按两份扫描件顺序收录，共 818 条）
+# 以下为全部词组（按两份扫描件顺序收录，共 817 条）
 be / go against|反对；与……背道而驰|He {c:went} {p:against} his parents' wishes and became an artist.|他 / *违背了父母的意愿* / ，成为了一名艺术家。
 apply ... to ...|将……运用于……|You should {c:apply} what you have learned in class {p:to} practice.|你应该 / 把课堂上所学到的知识 / *运用于* / 实践活动。
 apply to sb. for sth.|向某人申请某物|He {c:applied} {p:to} the company for a position.|他 / *向这家公司申请* / 了一个职位。
@@ -394,7 +394,7 @@ put off|推迟|The building of the subway has to be {c:put} {p:off}.|地铁的�
 for lack of funds and labor|因缺乏资金和劳动力|The project has to be put off {p:for} {c:lack} of funds and labor.|这个项目 / *因缺乏资金和劳动力* / 不得不 / 推迟。
 manage to do|设法做成某事|He {c:managed} {p:to} send the tourists to the airport in time.|他 / *设法* / 及时把游客送到机场。
 in spite of|尽管；不顾|He sent the tourists to the airport in time {p:in} {c:spite} of the heavy traffic.|*尽管交通拥堵* / ，他 / 还是及时 / 把游客送到了机场。
-in time|及时|He managed to send the tourists to the airport {p:in} {c:time}.|他 / *及时* / 把游客送到了机场。
+in time|及时；迟早|She arrived at the station just {p:in} {c:time} to catch the last train.|她 / *及时赶到车站* / ，赶上了最后一班火车。
 look up|查阅（字典等）|You needn't {c:look} {p:up} every new word you come across.|你 / 不必 / *查阅* / 遇到的每个生词。
 come across|偶然遇到/发现|Every new word you {c:come} {p:across} in reading deserves attention.|你在阅读中 / *偶然遇到的* / 每个生词 / 都值得注意。
 what matters|重要的是；关键在于|{c:What} matters {p:to} us is not to win but to take part.|对我们来说 / *重要的是* / 不是获胜 / 而是参与。
@@ -500,7 +500,7 @@ pave the way for|为……铺平道路；为……作准备|The discovery {c:pav
 take place|发生；举行|Every year, in late March or early April, a dragon boat race {c:takes} place {p:in} this town.|每年三月下旬或四月初 / 这个镇子都会 / *举行一场龙舟比赛*。
 the fast pace of life|快节奏的生活|Many city dwellers feel exhausted by the fast {c:pace} {p:of} modern life.|许多城市居民 / 感到疲惫不堪 / *因为现代生活的快节奏*。
 proof of/that|……的证据|Do you have any {c:proof} {p:of} your claim?|你 / 有 / *任何支持这个说法的证据* / 吗？
-It is puzzling to do/that|令人费解的是|It is {c:puzzling} {p:to} me why he always wears a mask when he meets new people.|*令我费解的是* / 他见到陌生人时总是戴着口罩。
+pretend to do/that|假装（做某事）；假装……|What's puzzling is that he always {c:pretends} {p:to} know what he doesn't know.|令人费解的是 / 他总是 / *假装知道* / 他自己不知道的事。
 in particular|特别；尤其|The economy was hit hard, with the tourism sector {p:in} {c:particular} suffering severe losses.|经济受到重创 / *尤其是旅游业* / 遭受了惨重损失。
 within/beyond one's power|某人力所能及/力所不及|Helping refugees rebuild was {p:beyond} the {c:power} of a single charity organization.|帮助难民重建 / *是一家慈善机构力所不及的*。
 pick out|挑出；分辨出|She could easily {c:pick} {p:out} her own handwriting among dozens of similar essays.|在几十篇相似的文章中 / 她 / *能轻易认出自己的笔迹*。
@@ -706,10 +706,9 @@ top the list (of ...)|位居（……的）榜首|This restaurant has {c:topped}
 It takes sb. some time to do sth.|做某事花费某人多少时间|It {c:took} me three days {p:to} paint a landscape to celebrate my great-grandfather's 100th birthday.|画一幅风景画 / *花了我三天时间* / ，以庆祝曾祖父的百岁生日。
 tidy up|收拾，整理，整理好|She spent the whole morning {c:tidying} {p:up} her cluttered desk.|她 / 花了整个上午 / *收拾凌乱的书桌*。
 in the long/short term|就长期/短期而言|The policy may cause some discomfort, but it should benefit the economy {p:in} the long {c:term}.|这项政策可能带来一些不适 / 但*从长远来看* / 应该有利于经济发展。
-be traced back to|追溯到|The tradition of dragon boat racing can be {c:traced} back {p:to} over 2,000 years ago.|赛龙舟的传统 / *可以追溯到两千多年前*。
+be traced (back) to|追溯到|The custom can be {c:traced} back {p:to} the Tang Dynasty.|这一习俗 / *可以追溯到* / 唐朝。
 make tea/coffee|泡茶/冲咖啡|He always {c:makes} coffee {p:for} the whole office every morning.|他 / 每天早上 / *都为整个办公室冲咖啡*。
 try on|试穿|She {c:tried} {p:on} several dresses before finally choosing one for the event.|她 / *试穿了好几件连衣裙* / 才最终选定一件。
-be prepared to do|准备好做……|The team is well {c:prepared} {p:to} deal with any emergency.|这个团队 / *已做好充分准备应对任何紧急情况*。
 tell A from B = tell A and B apart|辨别A与B|The twins look so much alike that it is difficult to {c:tell} one {p:from} the other.|这对双胞胎长得太像了 / *让人很难把他们区分开*。
 It is time for sb. to do sth. / It is time sb. did sth.|是某人做某事的时间了|It is {c:time} for us {p:to} take measures to protect the endangered species.|我们 / *该采取措施保护濒危物种了*。
 fill/pull one's tooth|补牙/拔牙|The dentist recommended pulling the damaged {c:tooth} {p:instead} of filling it.|牙医建议 / *拔掉这颗坏牙* / 而不是补牙。
