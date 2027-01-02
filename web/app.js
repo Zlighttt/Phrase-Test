@@ -289,7 +289,7 @@
     if (form === 3) return FORM_BADGE[3];
     if (form === 2) return FORM_BADGE[2];
     if (ph.art) return '形式 ① · 冠词选择';
-    if (ph.multi) return '形式 ① · 多选辨词';
+    if (ph.multi) return '形式 ① · 多选写法';
     if (CONJ_BLANKS[String(ph.prep).toLowerCase()]) return '形式 ① · 选词填空';
     return FORM_BADGE[1];
   }
@@ -410,7 +410,7 @@
           '<div class="section-title"><h2>练习规则说明</h2><span>题型顺序与掌握度</span></div>' +
           '<details><summary>展开查看规则</summary>' +
           '<ul>' +
-            '<li>每个词组独立计数：依次通过 <b>③ 语义判断 → ② 核心词填空 → ① 选词填空</b>（普通过考介词，带定冠词的词组考冠词 the/a/an/不填，并列写法的词组出多选），连续答对满 3 次（掌握度 3）才算掌握。</li>' +
+            '<li>每个词组独立计数：依次通过 <b>③ 语义判断 → ② 核心词填空 → ① 选词填空</b>（普通过考介词，带定冠词的词组考冠词 the/a/an/不填，有多个并列写法的词组考「选出全部正确写法」的多选题），连续答对满 3 次（掌握度 3）才算掌握。</li>' +
             '<li>少数词组本身既没有介词也没有冠词可考（如 lose heart、make progress），这类词组<b>省去形式 ①</b>，只考 <b>③ → ②</b> 两关，通过即掌握。</li>' +
             '<li>形式 ② 的例句若<b>没有明显时态提示</b>（无 yesterday / every day / will 等时间词、频率词或助动词），核心词按该动词的其它时态或人称形式填写<b>也算对</b>（如 lived 填 lives / live / living 均可）。</li>' +
             '<li>新词组不断从队列进入，练过的词组会<b>随机穿插</b>其中再次出现；同一个词组两次出现之间至少间隔 <b>4 道题</b>。</li>' +
@@ -465,7 +465,7 @@
     let how;
     if (form === 3) how = '读中文译文，点出这个词组在句中所表达的语义块。可用数字键 1–9 选择。';
     else if (form === 2) how = '根据中文提示写出被挖空的核心词，拼写正确才算对。输入后按 Enter 提交。';
-    else if (ph.multi) how = '选出所有能填入句中的词，全部选对才算对。数字键 1–4 勾选，Enter 提交。';
+    else if (ph.multi) how = '该词组有多个并列写法（斜杠条目），选出全部属于该词组的写法，全部选对才算对。数字键 1–4 勾选，Enter 提交。';
     else if (ph.art) how = '选出正确的冠词（或表示不填）。数字键 1–4 直接选择。';
     else how = '选出能填入句中空格的词，补全例句里的词组。数字键 1–4 直接选择。';
     const need = needOf(ph.key);
@@ -477,7 +477,7 @@
         '<div><b>' + mastered + '</b><span>已掌握</span></div>' +
         '<div><b>' + total + '</b><span>本组总数</span></div>' +
       '</div>' +
-      '<div class="side-block"><span class="k">当前题型</span><p><b>' + FORM_BADGE[form] + '</b></p></div>' +
+      '<div class="side-block"><span class="k">当前题型</span><p><b>' + badgeOf(ph, form) + '</b></p></div>' +
       '<div class="side-block"><span class="k">本题怎么做</span><p>' + how + '</p></div>' +
       '<div class="side-block"><span class="k">掌握度</span><p>' +
         (need === 2
@@ -583,7 +583,7 @@
       if (ph.art) {
         f1Hint = '选择正确的冠词（或表示不填），补全例句中的词组：';
       } else if (ph.multi) {
-        f1Hint = '选出所有可填入句中的词（多选，全对才算对），补全例句中的词组：';
+        f1Hint = '该词组有多个并列写法，选出全部正确的写法 <span style="white-space:nowrap">（多选，全对才算对）</span>：';
       } else if (CONJ_BLANKS[String(ph.prep).toLowerCase()]) {
         f1Hint = '选择正确的词，补全例句中的词组：';
       } else {
@@ -602,17 +602,17 @@
       }).join('');
       const blankTxt = cur.correct
         ? (ph.art ? (ph.art || '（不填）') : ph.prep)
-        : (ph.multi ? (cur.picks.map(function (i) { return ph.prepOpts[i]; }).join(' / ') || '—') : (ph.prepOpts[cur.picked] || '—'));
+        : (ph.multi ? ph.prep : (ph.prepOpts[cur.picked] || '—'));
       body =
         '<div class="qcard card">' +
           '<div class="qtop"><span class="badge' + badgeCls + '">' + f1Badge + '</span>' +
             '<span class="dots' + (cur.answered && cur.masteryAfter >= need ? ' done' : '') + '">掌握度 ' + dotsHtml + '</span></div>' +
           '<p class="qhint">' + f1Hint + '</p>' +
-          '<div class="sentence">' + sentenceHtml(ph.parts1, cur.answered, cur.correct ? 'ok' : 'bad', blankTxt) + '</div>' +
+          '<div class="sentence">' + sentenceHtml(ph.parts1, cur.answered, (cur.correct || ph.multi) ? 'ok' : 'bad', blankTxt) + '</div>' +
           '<p class="zh-line">' + esc(ph.zhFull) + '</p>' +
           '<div class="options" id="options">' + optsHtml + '</div>' +
           (ph.multi && !cur.answered
-            ? '<div class="multi-row"><button class="btn primary block" id="btn-multi-submit">提交答案（已选 ' + cur.picks.length + '/' + ph.prepAlts.length + '）</button></div>'
+            ? '<div class="multi-row"><button class="btn primary block" id="btn-multi-submit">提交答案（已选 ' + cur.picks.length + ' 项）</button></div>'
             : '') +
         '</div>';
     }
@@ -638,7 +638,7 @@
         if (form === 2) answerLine = '<div class="fb-ans">正确答案：<b>' + esc(ph.core) + '</b>' + (cur.typed ? '（你填的是：' + esc(cur.typed) + '）' : '') + '</div>';
         if (form === 1) {
           const at = ph.art ? (ph.art || '（不填）') : ph.prepAlts.join(' / ');
-          answerLine = '<div class="fb-ans">正确答案：<b>' + esc(at) + '</b>' + (ph.multi ? '（多选，需全部选中）' : '') + '</div>';
+          answerLine = '<div class="fb-ans">' + (ph.multi ? '该词组的全部正确写法：<b>' : '正确答案：<b>') + esc(at) + '</b>' + (ph.multi ? '（多选，需全部选中）' : '') + '</div>';
         }
         if (form === 3) answerLine = '<div class="fb-ans">正确语义块：<b>「' + esc(ph.chunks[ph.targetIdx].text) + '」</b></div>';
       }
@@ -728,7 +728,7 @@
       b.classList.toggle('sel', cur.picks.indexOf(bi) >= 0);
     });
     const ms = document.getElementById('btn-multi-submit');
-    if (ms) ms.textContent = '提交答案（已选 ' + cur.picks.length + '/' + ph.prepAlts.length + '）';
+    if (ms) ms.textContent = '提交答案（已选 ' + cur.picks.length + ' 项）';
   }
   function submitMulti() {
     if (!cur || cur.answered) return;
