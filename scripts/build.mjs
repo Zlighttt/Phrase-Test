@@ -19,11 +19,11 @@ lines.forEach((rawLine, idx) => {
   const line = rawLine.trim();
   if (!line || line.startsWith('#')) return;
   const parts = line.split('|').map((s) => s.replace(/\s+/g, ' ').trim());
-  if (parts.length !== 4) {
-    errors.push(`第 ${lineNo} 行：应为 4 个字段（词组|含义|例句模板|中文分块），实际 ${parts.length} 个`);
+  if (parts.length !== 4 && parts.length !== 5) {
+    errors.push(`第 ${lineNo} 行：应为 4 或 5 个字段（词组|含义|例句模板|中文分块[|并列答案]），实际 ${parts.length} 个`);
     return;
   }
-  const [phrase, meaning, tpl, zhRaw] = parts;
+  const [phrase, meaning, tpl, zhRaw, altsRaw = ''] = parts;
   if (!phrase || !meaning || !tpl || !zhRaw) {
     errors.push(`第 ${lineNo} 行：存在空字段`);
     return;
@@ -37,22 +37,42 @@ lines.forEach((rawLine, idx) => {
 
   const cMarks = tpl.match(/\{c:[^}]+\}/g) || [];
   const pMarks = tpl.match(/\{p:[^}]+\}/g) || [];
+  const aMarks = tpl.match(/\{a:[^}]+\}/g) || [];
   if (cMarks.length !== 1) errors.push(`第 ${lineNo} 行（${phrase}）：模板必须有且仅有 1 个 {c:核心词}，实际 ${cMarks.length} 个`);
-  if (pMarks.length !== 1) errors.push(`第 ${lineNo} 行（${phrase}）：模板必须有且仅有 1 个 {p:介词}，实际 ${pMarks.length} 个`);
-  if (/\{(?!c:|p:)[^}]*\}/.test(tpl.replace(/\{[cp]:[^}]+\}/g, ''))) {
+  if (pMarks.length + aMarks.length !== 1) {
+    errors.push(`第 ${lineNo} 行（${phrase}）：模板必须有且仅有 1 个 {p:介词} 或 {a:冠词}，实际 ${pMarks.length + aMarks.length} 个`);
+  }
+  if (/\{(?!c:|p:|a:)[^}]*\}/.test(tpl.replace(/\{[cpa]:[^}]+\}/g, ''))) {
     errors.push(`第 ${lineNo} 行（${phrase}）：模板存在未识别的花括号标记`);
   }
   const core = (cMarks[0] || '').slice(3, -1);
   const prep = (pMarks[0] || '').slice(3, -1);
+  const art = (aMarks[0] || '').slice(3, -1);
   if (!/^[A-Za-z][A-Za-z' -]*(\/[A-Za-z][A-Za-z' -]*)*$/.test(core)) {
     errors.push(`第 ${lineNo} 行（${phrase}）：核心词格式不合法 "${core}"`);
   }
-  if (!/^[a-z]+$/.test(prep)) {
+  if (prep && !/^[a-z]+$/.test(prep)) {
     errors.push(`第 ${lineNo} 行（${phrase}）：介词必须是单个小写英文单词 "${prep}"`);
   }
-  if (core.toLowerCase() === prep) {
+  if (art && !/^(the|a|an)$/.test(art)) {
+    errors.push(`第 ${lineNo} 行（${phrase}）：冠词必须是 the / a / an 之一 "${art}"`);
+  }
+  if (core.toLowerCase() === prep && prep) {
     // 允许同形（如 not as...as 的两个 as），但提示
     warnings.push(`第 ${lineNo} 行（${phrase}）：核心词与介词同为 "${prep}"，请确认句中出现了两次`);
+  }
+  // 第 5 字段：该空的并列正确答案（斜杠条目多选），如 "into" 表示 to/into 均可
+  let alts = [];
+  if (altsRaw) {
+    alts = altsRaw.split('/').map((s) => s.trim()).filter(Boolean);
+    if (aMarks.length) {
+      errors.push(`第 ${lineNo} 行（${phrase}）：冠词空不支持并列答案字段`);
+    }
+    alts.forEach((alt) => {
+      if (!/^[a-z]+$/.test(alt)) errors.push(`第 ${lineNo} 行（${phrase}）：并列答案不合法 "${alt}"`);
+      if (alt === prep) errors.push(`第 ${lineNo} 行（${phrase}）：并列答案与主答案重复 "${alt}"`);
+    });
+    if (new Set(alts).size !== alts.length) errors.push(`第 ${lineNo} 行（${phrase}）：并列答案有重复`);
   }
 
   // 中文分块：用 / 分隔，目标块用 *...* 包裹
@@ -75,7 +95,10 @@ lines.forEach((rawLine, idx) => {
   const letter = m ? m[0].toUpperCase() : '';
   if (!/^[A-Z]$/.test(letter)) errors.push(`第 ${lineNo} 行（${phrase}）：无法确定首字母`);
 
-  phrases.push({ id: phrases.length + 1, p: phrase, m: meaning, l: letter, t: tpl, z: chunks });
+  phrases.push({
+    id: phrases.length + 1, p: phrase, m: meaning, l: letter, t: tpl, z: chunks,
+    ...(alts.length ? { alts: [prep, ...alts] } : {})
+  });
 });
 
 if (errors.length) {

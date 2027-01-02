@@ -56,49 +56,66 @@
 
   function buildParts(tpl, blankKind) {
     const out = [];
-    const re = /\{c:([^}]+)\}|\{p:([^}]+)\}/g;
+    const re = /\{c:([^}]+)\}|\{p:([^}]+)\}|\{a:([^}]+)\}/g;
     let last = 0, m;
     while ((m = re.exec(tpl))) {
       if (m.index > last) out.push({ text: tpl.slice(last, m.index) });
-      const isCore = m[1] !== undefined;
-      const val = isCore ? m[1] : m[2];
-      if ((blankKind === 'c' && isCore) || (blankKind === 'p' && !isCore)) out.push({ blank: true, ans: val });
+      const kind = m[1] !== undefined ? 'c' : (m[2] !== undefined ? 'p' : 'a');
+      const val = m[1] !== undefined ? m[1] : (m[2] !== undefined ? m[2] : m[3]);
+      if (kind === blankKind) out.push({ blank: true, ans: val });
       else out.push({ text: val });
       last = re.lastIndex;
     }
     if (last < tpl.length) out.push({ text: tpl.slice(last) });
     return out;
   }
+  const ART_OPTS = ['the', 'a', 'an', '（不填）'];
 
   const phrases = RAW.phrases.map(function (raw) {
     const coreM = raw.t.match(/\{c:([^}]+)\}/);
     const prepM = raw.t.match(/\{p:([^}]+)\}/);
+    const artM = raw.t.match(/\{a:([^}]+)\}/);
     const core = coreM ? coreM[1] : '';
     const prep = prepM ? prepM[1] : '';
+    const art = artM ? artM[1] : '';
     const chunks = raw.z.map(function (c) {
       const t = c.trim();
       return { text: t.replace(/\*/g, ''), target: /\*[^*]+\*/.test(t) };
     });
     const targetIdx = chunks.findIndex(function (c) { return c.target; });
     const rnd = seededRng(raw.p.toLowerCase());
-    // 词组名里出现过的词（含 `when/whether` 这类斜杠并列变体）一律不进干扰项，
-    // 否则会出现“正确答案就是词组里另一种写法，却被当错误项”的冤判。
-    const nameTokens = raw.p.toLowerCase().match(/[a-z]+/g) || [];
-    const banned = function (w) { return nameTokens.indexOf(w) >= 0; };
-    let pool = (PREP_DISTRACTORS[prep.toLowerCase()] || FALLBACK_PREPS).filter(function (p) {
-      return p !== prep.toLowerCase() && !banned(p);
-    });
-    const opts = [prep];
-    for (let i = 0; i < pool.length && opts.length < 4; i++) {
-      if (opts.indexOf(pool[i]) < 0) opts.push(pool[i]);
+    // 并列正确答案（斜杠条目）：raw.alts 含主答案与变体，如 ["on","about"]
+    const prepAlts = [];
+    if (prep) {
+      prepAlts.push(prep.toLowerCase());
+      (Array.isArray(raw.alts) ? raw.alts : []).forEach(function (w) {
+        const t = String(w).toLowerCase();
+        if (prepAlts.indexOf(t) < 0) prepAlts.push(t);
+      });
     }
-    const backup = FALLBACK_PREPS.concat(EXTRA_PREPS).filter(function (p) {
-      return p !== prep.toLowerCase() && !banned(p);
-    });
-    for (let i = 0; i < backup.length && opts.length < 4; i++) {
-      if (opts.indexOf(backup[i]) < 0) opts.push(backup[i]);
+    const multi = prepAlts.length > 1;
+    let opts;
+    if (art) {
+      // 冠词题：固定四个选项（顺序按词组名确定）
+      opts = shuffle(ART_OPTS.slice(), seededRng(raw.p.toLowerCase() + '|art'));
+    } else {
+      // 词组名里出现过的词（含 `when/whether` 这类斜杠并列变体）一律不进干扰项，
+      // 否则会出现“正确答案就是词组里另一种写法，却被当错误项”的冤判。
+      const nameTokens = raw.p.toLowerCase().match(/[a-z]+/g) || [];
+      const banned = function (w) { return nameTokens.indexOf(w) >= 0 || prepAlts.indexOf(w) >= 0; };
+      const pool = (PREP_DISTRACTORS[prep.toLowerCase()] || FALLBACK_PREPS).filter(function (p) {
+        return !banned(p);
+      });
+      const backup = FALLBACK_PREPS.concat(EXTRA_PREPS).filter(function (p) { return !banned(p); });
+      opts = prepAlts.slice();
+      for (let i = 0; i < pool.length && opts.length < 4; i++) {
+        if (opts.indexOf(pool[i]) < 0) opts.push(pool[i]);
+      }
+      for (let i = 0; i < backup.length && opts.length < 4; i++) {
+        if (opts.indexOf(backup[i]) < 0) opts.push(backup[i]);
+      }
+      shuffle(opts, rnd);
     }
-    shuffle(opts, rnd);
     return {
       id: raw.id,
       key: raw.p.toLowerCase(),
@@ -109,13 +126,16 @@
       core: core,
       coreAlts: core.toLowerCase().split('/').map(function (s) { return s.trim(); }),
       prep: prep,
+      prepAlts: prepAlts,
+      multi: multi,
+      art: art,
       prepOpts: opts,
       parts2: buildParts(raw.t, 'c'),
-      parts1: buildParts(raw.t, 'p'),
+      parts1: art ? buildParts(raw.t, 'a') : buildParts(raw.t, 'p'),
       chunks: chunks,
       targetIdx: targetIdx,
       zhFull: chunks.map(function (c) { return c.text; }).join(''),
-      fullSentence: raw.t.replace(/\{c:([^}]+)\}/g, '$1').replace(/\{p:([^}]+)\}/g, '$1')
+      fullSentence: raw.t.replace(/\{c:([^}]+)\}/g, '$1').replace(/\{p:([^}]+)\}/g, '$1').replace(/\{a:([^}]+)\}/g, '$1')
     };
   });
 
@@ -131,8 +151,8 @@
   // 2. 状态与调度
   // ============================================================
   const LS_KEY = 'phraseTestState_v1';
-  const FORM_NAMES = { 3: '语义判断', 2: '核心词填空', 1: '介词选择' };
-  const FORM_BADGE = { 3: '形式 ③ · 语义判断', 2: '形式 ② · 核心词填空', 1: '形式 ① · 介词选择' };
+  const FORM_NAMES = { 3: '语义判断', 2: '核心词填空', 1: '选词填空' };
+  const FORM_BADGE = { 3: '形式 ③ · 语义判断', 2: '形式 ② · 核心词填空', 1: '形式 ① · 选词填空' };
 
   function todayStr() {
     const d = new Date();
@@ -248,6 +268,14 @@
   function slashNote(s) {
     return /\//.test(String(s || '')) ? ' <span class="muted" style="font-weight:400">（斜杠表示两种写法均可）</span>' : '';
   }
+  function badgeOf(ph, form) {
+    if (form === 3) return FORM_BADGE[3];
+    if (form === 2) return FORM_BADGE[2];
+    if (ph.art) return '形式 ① · 冠词选择';
+    if (ph.multi) return '形式 ① · 多选辨词';
+    if (CONJ_BLANKS[String(ph.prep).toLowerCase()]) return '形式 ① · 选词填空';
+    return FORM_BADGE[1];
+  }
   let toastTimer = null;
   function toast(msg) {
     const el = document.getElementById('toast');
@@ -354,7 +382,7 @@
       '<section class="card details-rules">' +
         '<details><summary>练习规则说明</summary>' +
         '<ul>' +
-          '<li>每个词组独立计数：依次通过 <b>③ 语义判断 → ② 核心词填空 → ① 介词选择</b>，连续答对满 3 次（掌握度 3）才算掌握。</li>' +
+          '<li>每个词组独立计数：依次通过 <b>③ 语义判断 → ② 核心词填空 → ① 选词填空</b>（普通过考介词，带定冠词的词组考冠词 the/a/an/不填，并列写法的词组出多选），连续答对满 3 次（掌握度 3）才算掌握。</li>' +
           '<li>新词组不断从队列进入，练过的词组会<b>随机穿插</b>其中再次出现；同一个词组两次出现之间至少间隔 <b>4 道题</b>。</li>' +
           '<li>任何一步答错，该词组掌握度<b>清零</b>，重新排队并从形式 ③ 开始。</li>' +
           '<li>不设错题本：词表只分「已掌握」和「未掌握」，可随时导出 Word。</li>' +
@@ -386,7 +414,7 @@
     const key = pickNext(scope);
     if (!key) { cur = null; return false; }
     const m = mOf(key);
-    cur = { scope: scope, key: key, form: 3 - m, answered: false, correct: null, picked: -1, typed: '', masteryAfter: m };
+    cur = { scope: scope, key: key, form: 3 - m, answered: false, correct: null, picked: -1, typed: '', picks: [], masteryAfter: m };
     return true;
   }
 
@@ -482,23 +510,42 @@
           '</div>' +
         '</div>';
     } else {
+      const f1Badge = badgeOf(ph, 1);
+      let f1Hint;
+      if (ph.art) {
+        f1Hint = '选择正确的冠词（或表示不填），补全例句中的词组：';
+      } else if (ph.multi) {
+        f1Hint = '选出所有可填入句中的词（多选，全对才算对），补全例句中的词组：';
+      } else if (CONJ_BLANKS[String(ph.prep).toLowerCase()]) {
+        f1Hint = '选择正确的词，补全例句中的词组：';
+      } else {
+        f1Hint = '选择正确的介词，补全例句中的词组：';
+      }
       const optsHtml = ph.prepOpts.map(function (o, i) {
         let cls = 'option';
         if (cur.answered) {
-          if (o === ph.prep) cls += ' ok';
-          else if (i === cur.picked) cls += ' bad';
+          if (optionRight(ph, o)) cls += ' ok';
+          else if (cur.picked === i || cur.picks.indexOf(i) >= 0) cls += ' bad';
           else cls += ' dim';
+        } else if (ph.multi && cur.picks.indexOf(i) >= 0) {
+          cls += ' sel';
         }
         return '<button class="' + cls + '" data-i="' + i + '"' + (cur.answered ? ' disabled' : '') + '><kbd>' + (i + 1) + '</kbd>' + esc(o) + '</button>';
       }).join('');
+      const blankTxt = cur.correct
+        ? (ph.art ? (ph.art || '（不填）') : ph.prep)
+        : (ph.multi ? (cur.picks.map(function (i) { return ph.prepOpts[i]; }).join(' / ') || '—') : (ph.prepOpts[cur.picked] || '—'));
       body =
         '<div class="qcard card">' +
-          '<div class="qtop"><span class="badge' + badgeCls + '">' + (CONJ_BLANKS[String(ph.prep).toLowerCase()] ? '形式 ① · 选词填空' : FORM_BADGE[1]) + '</span>' +
+          '<div class="qtop"><span class="badge' + badgeCls + '">' + f1Badge + '</span>' +
             '<span class="dots' + (cur.answered && cur.masteryAfter >= 3 ? ' done' : '') + '">掌握度 ' + dots + '</span></div>' +
-          '<p class="qhint">' + (CONJ_BLANKS[String(ph.prep).toLowerCase()] ? '选择正确的词，补全例句中的词组：' : '选择正确的介词，补全例句中的词组：') + '</p>' +
-          '<div class="sentence">' + sentenceHtml(ph.parts1, cur.answered, cur.correct ? 'ok' : 'bad', cur.correct ? ph.prep : (ph.prepOpts[cur.picked] || '—')) + '</div>' +
+          '<p class="qhint">' + f1Hint + '</p>' +
+          '<div class="sentence">' + sentenceHtml(ph.parts1, cur.answered, cur.correct ? 'ok' : 'bad', blankTxt) + '</div>' +
           '<p class="zh-line">' + esc(ph.zhFull) + '</p>' +
           '<div class="options" id="options">' + optsHtml + '</div>' +
+          (ph.multi && !cur.answered
+            ? '<div class="multi-row"><button class="btn primary block" id="btn-multi-submit">提交答案（已选 ' + cur.picks.length + '/' + ph.prepAlts.length + '）</button></div>'
+            : '') +
         '</div>';
     }
 
@@ -516,7 +563,10 @@
       let answerLine = '';
       if (!good) {
         if (form === 2) answerLine = '<div class="fb-ans">正确答案：<b>' + esc(ph.core) + '</b>' + (cur.typed ? '（你填的是：' + esc(cur.typed) + '）' : '') + '</div>';
-        if (form === 1) answerLine = '<div class="fb-ans">正确答案：<b>' + esc(ph.prep) + '</b></div>';
+        if (form === 1) {
+          const at = ph.art ? (ph.art || '（不填）') : ph.prepAlts.join(' / ');
+          answerLine = '<div class="fb-ans">正确答案：<b>' + esc(at) + '</b>' + (ph.multi ? '（多选，需全部选中）' : '') + '</div>';
+        }
         if (form === 3) answerLine = '<div class="fb-ans">正确语义块：<b>「' + esc(ph.chunks[ph.targetIdx].text) + '」</b></div>';
       }
       const zhHighlight = ph.chunks.map(function (c, i) {
@@ -549,9 +599,12 @@
       document.querySelectorAll('#options .option').forEach(function (b) {
         b.addEventListener('click', function () {
           const i = parseInt(b.getAttribute('data-i'), 10);
-          answer(ph.prepOpts[i] === ph.prep, i);
+          if (ph.multi) togglePick(i);
+          else answer(optionRight(ph, ph.prepOpts[i]), i);
         });
       });
+      const ms = document.getElementById('btn-multi-submit');
+      if (ms) ms.addEventListener('click', submitMulti);
     }
     if (form === 2 && !cur.answered) {
       const inp = document.getElementById('answer-input');
@@ -572,6 +625,35 @@
   function bindPracticeHead(scope) {
     const b = document.getElementById('btn-back');
     if (b) b.addEventListener('click', function () { navigate('#/'); });
+  }
+
+  // 某选项是否属于正确答案（冠词题比 the/a/an，其余比并列正确答案集合）
+  function optionRight(ph, o) {
+    if (ph.art) return String(o) === ph.art;
+    return ph.prepAlts.indexOf(String(o).toLowerCase()) >= 0;
+  }
+  // 多选：切换某个选项的勾选状态（局部更新，不整页重绘）
+  function togglePick(i) {
+    if (!cur || cur.answered) return;
+    const ph = byKey.get(cur.key);
+    if (!ph.multi) return;
+    const pos = cur.picks.indexOf(i);
+    if (pos >= 0) cur.picks.splice(pos, 1); else cur.picks.push(i);
+    document.querySelectorAll('#options .option').forEach(function (b) {
+      const bi = parseInt(b.getAttribute('data-i'), 10);
+      b.classList.toggle('sel', cur.picks.indexOf(bi) >= 0);
+    });
+    const ms = document.getElementById('btn-multi-submit');
+    if (ms) ms.textContent = '提交答案（已选 ' + cur.picks.length + '/' + ph.prepAlts.length + '）';
+  }
+  function submitMulti() {
+    if (!cur || cur.answered) return;
+    const ph = byKey.get(cur.key);
+    if (!ph.multi) return;
+    if (!cur.picks.length) { toast('请先选择答案（可多选）'); return; }
+    const sel = cur.picks.map(function (i) { return String(ph.prepOpts[i]).toLowerCase(); }).sort().join('|');
+    const need = ph.prepAlts.slice().sort().join('|');
+    answer(sel === need, -1);
   }
 
   function submitTyped(val) {
@@ -600,7 +682,7 @@
     render();
   }
 
-  // 键盘快捷键：1-4 选选项 / 1-9 选语义块；回车进入下一题
+  // 键盘快捷键：1-4 选选项（多选为切换勾选，回车提交）/ 1-9 选语义块；回车进入下一题
   document.addEventListener('keydown', function (e) {
     if (!cur || parseRoute().name !== 'practice') return;
     const tag = (e.target && e.target.tagName) || '';
@@ -609,11 +691,15 @@
       return;
     }
     if (tag === 'INPUT') return;
+    const ph = byKey.get(cur.key);
+    if (cur.form === 1 && ph.multi && e.key === 'Enter') { e.preventDefault(); submitMulti(); return; }
     if (/^[1-9]$/.test(e.key)) {
       const idx = parseInt(e.key, 10) - 1;
-      const ph = byKey.get(cur.key);
       if (cur.form === 1) {
-        if (idx < ph.prepOpts.length) answer(ph.prepOpts[idx] === ph.prep, idx);
+        if (idx < ph.prepOpts.length) {
+          if (ph.multi) togglePick(idx);
+          else answer(optionRight(ph, ph.prepOpts[idx]), idx);
+        }
       } else if (cur.form === 3) {
         if (idx < ph.chunks.length) answer(idx === ph.targetIdx, idx);
       }
@@ -649,7 +735,7 @@
       else if (m === 1) { tag = '已过 ③'; tagCls = 's1'; }
       else { tag = '未开始'; tagCls = ''; }
       const open = listUI.open.has(p.key) ? ' open' : '';
-      const nextStep = m >= 3 ? '已完成' : ('下一步：' + FORM_BADGE[3 - m]);
+      const nextStep = m >= 3 ? '已完成' : ('下一步：' + badgeOf(p, 3 - m));
       return '<div class="phrase-item' + open + '" data-key="' + esc(p.key) + '">' +
         '<div class="head">' +
           '<div><div class="p">' + esc(p.phrase) + '</div><div class="m">' + esc(p.meaning) + '</div></div>' +
@@ -872,7 +958,7 @@
           secB.map(function (x) {
             idx += 1;
             const stage = x.m === 0 ? '0/3' : x.m + '/3';
-            const next = x.m >= 3 ? '已完成' : (['形式 ③ 语义判断', '形式 ② 核心词填空', '形式 ① 介词选择'][x.m] || '');
+            const next = x.m >= 3 ? '已完成' : badgeOf(x.p, 3 - x.m).replace('形式 ', '形式 ').replace(' · ', ' ');
             return [String(idx), [x.p.phrase, { bold: true }], x.p.meaning, stage, next, x.p.fullSentence];
           })
         );
