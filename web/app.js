@@ -413,7 +413,7 @@
           '<ul>' +
             '<li>每个词组独立计数：依次通过 <b>③ 语义判断 → ② 核心词填空 → ① 选词填空</b>（普通过考介词，带定冠词的词组考冠词 the/a/an/不填，有多个并列写法的词组考「选出全部正确写法」的多选题），连续答对满 3 次（掌握度 3）才算掌握。</li>' +
             '<li>少数词组本身既没有介词也没有冠词可考（如 lose heart、make progress），这类词组<b>省去形式 ①</b>，只考 <b>③ → ②</b> 两关，通过即掌握。</li>' +
-            '<li>形式 ② 的例句若<b>没有任何时态提示</b>（无 yesterday / every day / will 等时间词、频率词或助动词，句中其他谓语也没暗示时态，如 She ... and felt 已表明是过去），核心词按该动词的其它时态或人称形式填写<b>也算对</b>（如 lived 填 lives / live / living 均可）。</li>' +
+            '<li>形式 ② 的例句若<b>没有任何时态提示</b>（无 yesterday / every day / will 等时间词、频率词或助动词，句中其他谓语也没暗示时态，如 She ... and felt 已表明是过去），核心词按该动词的<b>另一时态、且与主语一致的合法形式</b>填写也算对（如 lived 填 lives 算对；但 Pop music meets 填 meet 不算对，因为主语是第三人称单数）。</li>' +
             '<li>词组名里核心词本身有斜杠并列写法（如 bear / keep in mind that、reach/achieve the target）时，形式 ② 填<b>另一种写法也算对</b>（如 Keep in mind that… 判对）。</li>' +
             '<li>新词组不断从队列进入，练过的词组会<b>随机穿插</b>其中再次出现；同一个词组两次出现之间至少间隔 <b>4 道题</b>。</li>' +
             '<li>任何一步答错，该词组掌握度<b>清零</b>，重新排队并从形式 ③ 开始。</li>' +
@@ -638,7 +638,7 @@
         if (ph.coreAlts.indexOf(typedL) >= 0) {
           answerLine = '<div class="fb-ans">该词组核心词有并列写法：你填的 <b>' + esc(cur.typed.trim()) + '</b> 也算对（例句用的是：<b>' + esc(ph.core) + '</b>）</div>';
         } else if (ph.tfForms) {
-          answerLine = '<div class="fb-ans">该句没有时态提示：你填的 <b>' + esc(cur.typed.trim()) + '</b> 属于时态变体，也算对（例句参考形式：<b>' + esc(ph.core) + '</b>）</div>';
+          answerLine = '<div class="fb-ans">该句没有时态提示：你填的 <b>' + esc(cur.typed.trim()) + '</b> 是同一动词的另一合法形式，也算对（例句参考形式：<b>' + esc(ph.core) + '</b>）</div>';
         }
       }
       if (!good) {
@@ -650,7 +650,7 @@
         if (form === 3) answerLine = '<div class="fb-ans">正确语义块：<b>「' + esc(ph.chunks[ph.targetIdx].text) + '」</b></div>';
       }
       if (!good && form === 2 && ph.tfForms) {
-        answerLine += '<div class="fb-ans">该句没有时态提示，核心词的其它时态/人称形式（' + esc(ph.tfForms.join(' / ')) + '）也算对。</div>';
+        answerLine += '<div class="fb-ans">该句没有时态提示，核心词填 ' + esc(ph.tfForms.join(' / ')) + ' 也算对（须与主语一致）。</div>';
       }
       const zhHighlight = ph.chunks.map(function (c, i) {
         return i === ph.targetIdx ? '<b style="color:var(--primary)">' + esc(c.text) + '</b>' : esc(c.text);

@@ -2,7 +2,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { formsOfLemma } from './verbforms.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'data', 'phrases.tsv');
@@ -101,26 +100,18 @@ lines.forEach((rawLine, idx) => {
   const phraseTokens = phrase.toLowerCase().match(/[a-z]+/g) || [];
   const noF1 = !art && !alts.length && !!prep && phraseTokens.indexOf(prep.toLowerCase()) < 0;
 
-  // 第 6 字段标记：tf:原形 = 句中无明显时态提示，形式② 核心词填空接受该动词的各时态/人称变体
-  // （如 live a simple/rich life 句中的 lived，填 lives / live / living 也算对）
+  // 第 6 字段标记：tf:形式1[/形式2] = 句中无明显时态提示，形式② 除原句写法外还接受的其它形式
+  // （如 live a simple/rich life 句中的 lived 同时接受 lives；Pop music meets 只接受 met，不接受 meet）
   const flags = flagRaw ? flagRaw.split(',').map((s) => s.trim()).filter(Boolean) : [];
-  const tfLemmas = [];
+  const tfExtra = [];
   flags.forEach((f) => {
-    const m = f.match(/^tf:([a-z]+)$/);
-    if (!m) errors.push(`第 ${lineNo} 行（${phrase}）：未知标记 "${f}"（应写作 tf:动词原形）`);
-    else tfLemmas.push(m[1]);
+    const m = f.match(/^tf:([a-z]+(?:\/[a-z]+)*)$/);
+    if (!m) errors.push(`第 ${lineNo} 行（${phrase}）：未知标记 "${f}"（应写作 tf:额外可接受形式，多个用 / 分隔）`);
+    else m[1].split('/').forEach((w) => tfExtra.push(w));
   });
-  const tenseFree = tfLemmas.length > 0;
+  const tenseFree = tfExtra.length > 0;
   let tfForms = null;
-  if (tenseFree) {
-    const set = new Set();
-    tfLemmas.forEach((l) => formsOfLemma(l).forEach((f) => set.add(f)));
-    tfForms = [...set].sort();
-    const coreFirst = core.split('/')[0].toLowerCase();
-    if (tfForms.indexOf(coreFirst) < 0) {
-      errors.push(`第 ${lineNo} 行（${phrase}）：tf 原形 "${tfLemmas.join(', ')}" 的形态 [${tfForms.join(', ')}] 不含句中核心词 "${coreFirst}"`);
-    }
-  }
+  if (tenseFree) tfForms = [...new Set(tfExtra)];
 
   phrases.push({
     id: phrases.length + 1, p: phrase, m: meaning, l: letter, t: tpl, z: chunks,
