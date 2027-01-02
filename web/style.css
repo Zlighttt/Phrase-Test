@@ -187,7 +187,10 @@ button { font-family: inherit; }
   display: inline-block; min-width: 92px; height: 1.2em; vertical-align: -0.18em;
   border-bottom: 2px dashed var(--primary); margin: 0 4px;
 }
-.sentence .blank.filled { border-bottom-style: solid; font-weight: 700; padding: 0 6px; text-align: center; }
+.sentence .blank.filled {
+  height: auto; line-height: 1.15; vertical-align: baseline;
+  border-bottom-style: solid; font-weight: 700; padding: 0 6px; text-align: center;
+}
 .sentence .blank.ok { color: var(--green); border-color: var(--green); background: var(--green-soft); border-radius: 6px 6px 0 0; }
 .sentence .blank.bad { color: var(--red); border-color: var(--red); background: var(--red-soft); border-radius: 6px 6px 0 0; text-decoration: line-through; }
 .sentence .hl { background: var(--primary-soft); border-radius: 6px; padding: 0 4px; }
