@@ -309,7 +309,11 @@
   // ============================================================
   // 4. 路由
   // ============================================================
-  let cur = null;          // 当前题目
+  let cur = null;          // 当前显示的题目（回看历史时指向历史快照）
+  let liveQ = null;        // 最新的那道题（可能是尚未作答的当前题）
+  let hist = [];           // 已作答题目的历史快照（同一练习范围内），用于「上一题」回看
+  let histScope = null;    // 历史所属的练习范围
+  let viewIdx = -1;        // >= 0 表示正在回看 hist[viewIdx]，-1 表示当前最新题
   let listUI = { tab: 'undone', q: '', letter: '', open: new Set() };
 
   function parseRoute() {
@@ -321,10 +325,15 @@
   }
   function navigate(hash) { if (location.hash === hash) render(); else location.hash = hash; }
 
-  window.addEventListener('hashchange', function () { cur = null; render(); });
+  window.addEventListener('hashchange', function () {
+    cur = null; liveQ = null; hist = []; histScope = null; viewIdx = -1;
+    render();
+  });
 
   function render() {
     const r = parseRoute();
+    // 页面级布局类由各渲染函数自行添加，这里先复位
+    $view.className = 'view';
     if (r.name === 'practice') { renderPractice(r.scope); }
     else if (r.name === 'list') { renderList(); }
     else { renderHome(); }
@@ -385,26 +394,29 @@
       '<div class="section-title"><h2>按字母练习</h2><span>点击字母，只练该字母开头的词组</span></div>' +
       '<section class="card" style="padding:14px"><div class="letter-grid">' + letterCells + '</div></section>' +
 
-      '<div class="section-title"><h2>词表与导出</h2><span>已掌握 / 未掌握</span></div>' +
-      '<section class="card" style="padding:14px 16px">' +
-        '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
-          '<button class="btn soft" id="btn-list">查看词表</button>' +
-          '<button class="btn" id="btn-export-off">导出未掌握 Word</button>' +
-          '<button class="btn" id="btn-export-on">导出已掌握 Word</button>' +
-        '</div>' +
-      '</section>' +
+      '<div class="home-two">' +
+        '<section class="card">' +
+          '<div class="section-title"><h2>词表与导出</h2><span>已掌握 / 未掌握</span></div>' +
+          '<div class="home-actions">' +
+            '<button class="btn soft" id="btn-list">查看词表</button>' +
+            '<button class="btn" id="btn-export-off">导出未掌握 Word</button>' +
+            '<button class="btn" id="btn-export-on">导出已掌握 Word</button>' +
+          '</div>' +
+        '</section>' +
 
-      '<section class="card details-rules">' +
-        '<details><summary>练习规则说明</summary>' +
-        '<ul>' +
-          '<li>每个词组独立计数：依次通过 <b>③ 语义判断 → ② 核心词填空 → ① 选词填空</b>（普通过考介词，带定冠词的词组考冠词 the/a/an/不填，并列写法的词组出多选），连续答对满 3 次（掌握度 3）才算掌握。</li>' +
-          '<li>少数词组本身既没有介词也没有冠词可考（如 lose heart、make progress），这类词组<b>省去形式 ①</b>，只考 <b>③ → ②</b> 两关，通过即掌握。</li>' +
-          '<li>新词组不断从队列进入，练过的词组会<b>随机穿插</b>其中再次出现；同一个词组两次出现之间至少间隔 <b>4 道题</b>。</li>' +
-          '<li>任何一步答错，该词组掌握度<b>清零</b>，重新排队并从形式 ③ 开始。</li>' +
-          '<li>不设错题本：词表只分「已掌握」和「未掌握」，可随时导出 Word。</li>' +
-          '<li>进度保存在本机浏览器中，换设备或清除浏览数据会丢失。</li>' +
-        '</ul></details>' +
-      '</section>' +
+        '<section class="card details-rules">' +
+          '<div class="section-title"><h2>练习规则说明</h2><span>题型顺序与掌握度</span></div>' +
+          '<details><summary>展开查看规则</summary>' +
+          '<ul>' +
+            '<li>每个词组独立计数：依次通过 <b>③ 语义判断 → ② 核心词填空 → ① 选词填空</b>（普通过考介词，带定冠词的词组考冠词 the/a/an/不填，并列写法的词组出多选），连续答对满 3 次（掌握度 3）才算掌握。</li>' +
+            '<li>少数词组本身既没有介词也没有冠词可考（如 lose heart、make progress），这类词组<b>省去形式 ①</b>，只考 <b>③ → ②</b> 两关，通过即掌握。</li>' +
+            '<li>新词组不断从队列进入，练过的词组会<b>随机穿插</b>其中再次出现；同一个词组两次出现之间至少间隔 <b>4 道题</b>。</li>' +
+            '<li>任何一步答错，该词组掌握度<b>清零</b>，重新排队并从形式 ③ 开始。</li>' +
+            '<li>不设错题本：词表只分「已掌握」和「未掌握」，可随时导出 Word。</li>' +
+            '<li>进度保存在本机浏览器中，换设备或清除浏览数据会丢失。</li>' +
+          '</ul></details>' +
+        '</section>' +
+      '</div>' +
 
       '<div style="margin-top:18px;text-align:right"><button class="btn danger sm" id="btn-reset">重置全部进度</button></div>';
 
@@ -427,10 +439,13 @@
   // 6. 练习
   // ============================================================
   function startQuestion(scope) {
+    if (histScope !== scope) { hist = []; histScope = scope; }
+    viewIdx = -1;
     const key = pickNext(scope);
-    if (!key) { cur = null; return false; }
+    if (!key) { cur = null; liveQ = null; viewIdx = -1; return false; }
     const m = mOf(key);
     cur = { scope: scope, key: key, form: 3 - m, answered: false, correct: null, picked: -1, typed: '', picks: [], masteryAfter: m };
+    liveQ = cur;
     return true;
   }
 
@@ -442,26 +457,59 @@
     }).join('');
   }
 
+  // 宽屏练习页右栏（未作答时）：本组进度 + 本题操作提示
+  function sidePanel(total, mastered, ph, form) {
+    let how;
+    if (form === 3) how = '读中文译文，点出这个词组在句中所表达的语义块。可用数字键 1–9 选择。';
+    else if (form === 2) how = '根据中文提示写出被挖空的核心词，拼写正确才算对。输入后按 Enter 提交。';
+    else if (ph.multi) how = '选出所有能填入句中的词，全部选对才算对。数字键 1–4 勾选，Enter 提交。';
+    else if (ph.art) how = '选出正确的冠词（或表示不填）。数字键 1–4 直接选择。';
+    else how = '选出能填入句中空格的词，补全例句里的词组。数字键 1–4 直接选择。';
+    const need = needOf(ph.key);
+    const m = Math.min(mOf(ph.key), need);
+    return '<aside class="side card">' +
+      '<div class="side-title">本组进度</div>' +
+      '<div class="side-stats">' +
+        '<div><b>' + (total - mastered) + '</b><span>待掌握</span></div>' +
+        '<div><b>' + mastered + '</b><span>已掌握</span></div>' +
+        '<div><b>' + total + '</b><span>本组总数</span></div>' +
+      '</div>' +
+      '<div class="side-block"><span class="k">当前题型</span><p><b>' + FORM_BADGE[form] + '</b></p></div>' +
+      '<div class="side-block"><span class="k">本题怎么做</span><p>' + how + '</p></div>' +
+      '<div class="side-block"><span class="k">掌握度</span><p>' +
+        (need === 2
+          ? '该词组省去形式 ①，通过 ③ → ② 两关即掌握（当前 ' + m + '/' + need + '）。'
+          : '依次通过 ③ → ② → ①，连续答对 3 次即掌握（当前 ' + m + '/3）。') +
+      '</p></div>' +
+      '<div class="side-block"><span class="k">键盘</span><p>数字键选择 · Enter 下一题 · ← 回看上一题</p></div>' +
+    '</aside>';
+  }
+
   function renderPractice(scope) {
     setNav('');
     if (!keysOf(scope).length) { navigate('#/'); return; }
     if (!cur || cur.scope !== scope) startQuestion(scope);
+    // 正在回看历史题：把 cur 指向对应的历史快照（只读，不影响进度）
+    if (viewIdx >= hist.length) viewIdx = -1;
+    cur = viewIdx >= 0 ? hist[viewIdx] : liveQ;
 
     const ks = keysOf(scope);
     const total = ks.length;
     const mastered = ks.filter(function (k) { return mOf(k) >= 3; }).length;
     const pct = total ? Math.round(mastered / total * 100) : 0;
+    const qNo = !cur ? '' : (cur.answered && cur.no ? cur.no : state.n + 1);
 
     const head =
       '<div class="p-head">' +
         '<button class="btn sm back" id="btn-back">← 返回</button>' +
         '<div class="titles"><h2>' + esc(scopeLabel(scope)) + '</h2>' +
-          '<div class="sub">' + (cur ? '第 ' + (cur.answered ? state.n : state.n + 1) + ' 题 · 本组待掌握 ' + (total - mastered) + ' 个' : '本组练习完成') + '</div></div>' +
+          '<div class="sub">' + (cur ? '第 ' + qNo + ' 题' + (viewIdx >= 0 ? ' · 回看' : '') + ' · 本组待掌握 ' + (total - mastered) + ' 个' : '本组练习完成') + '</div></div>' +
         '<div class="count">' + mastered + ' / ' + total + ' 掌握</div>' +
       '</div>' +
       '<div class="progress"><i style="width:' + pct + '%"></i></div>';
 
     if (!cur) {
+      $view.classList.add('practice');
       $view.innerHTML = head +
         '<section class="card complete">' +
           '<div class="tick">✓</div>' +
@@ -591,6 +639,8 @@
       const zhHighlight = ph.chunks.map(function (c, i) {
         return i === ph.targetIdx ? '<b style="color:var(--primary)">' + esc(c.text) + '</b>' : esc(c.text);
       }).join('');
+      // 能否回看「上一题」：回看历史时看前面还有没有；在当前题时看历史里是否有上一条已答题
+      const canPrev = viewIdx >= 0 ? viewIdx > 0 : (cur.answered ? hist.length > 1 : hist.length > 0);
       fb =
         '<div class="feedback ' + (good ? 'ok' : 'bad') + '">' +
           '<div class="fb-title">' + (good ? '✓ 回答正确' : '✗ 回答错误') + '<span class="small" style="font-weight:600;color:var(--muted)">' + sub + '</span></div>' +
@@ -601,12 +651,15 @@
             '<div><span class="k">例句译文</span>' + zhHighlight + '</div>' +
           '</div>' +
           '<div class="fb-actions">' +
+            (canPrev ? '<button class="btn" id="btn-prev">← 上一题</button>' : '') +
             '<button class="btn primary" id="btn-next">下一题 →</button>' +
           '</div>' +
         '</div>';
     }
 
-    $view.innerHTML = head + body + fb;
+    // 宽屏（≥1024px）右侧另有一栏：未作答时显示本组进度与操作提示，答完后换成反馈卡
+    $view.classList.add('practice', 'split');
+    $view.innerHTML = head + '<div class="qrow">' + body + (cur.answered ? fb : sidePanel(total, mastered, ph, form)) + '</div>';
     bindPracticeHead(scope);
 
     if (form === 3 && !cur.answered) {
@@ -636,8 +689,11 @@
     }
     if (cur.answered) {
       const nb = document.getElementById('btn-next');
-      nb.focus({ preventScroll: true });
       nb.addEventListener('click', nextQuestion);
+      const pb = document.getElementById('btn-prev');
+      if (pb) pb.addEventListener('click', prevQuestion);
+      // 回看历史题时不抢焦点，避免错过「下一题」按钮位置
+      if (viewIdx < 0) nb.focus({ preventScroll: true });
     }
   }
 
@@ -691,13 +747,30 @@
     cur.correct = !!correct;
     cur.picked = picked;
     cur.masteryAfter = recordAnswer(cur.scope, cur.key, cur.correct);
+    cur.no = state.n;           // 记下题号，供回看时显示
+    hist.push(cur);             // 存入历史，供「上一题」回看
+    viewIdx = -1;
     render();
   }
 
   function nextQuestion() {
-    if (!cur) return;
-    const scope = cur.scope;
+    // 回看历史题途中：「下一题」先沿历史往后走；走到尽头后回到当前题或开始新题
+    if (viewIdx >= 0) {
+      if (viewIdx + 1 < hist.length) { viewIdx += 1; render(); return; }
+      if (liveQ && !liveQ.answered) { viewIdx = -1; render(); return; }
+    }
+    const scope = cur ? cur.scope : (liveQ ? liveQ.scope : null);
+    if (!scope) return;
     startQuestion(scope);
+    render();
+  }
+
+  function prevQuestion() {
+    let idx;
+    if (viewIdx >= 0) idx = viewIdx - 1;
+    else idx = hist.length - ((cur && cur.answered) ? 2 : 1);
+    if (idx < 0 || !hist.length) { toast('已经是本组第一题'); return; }
+    viewIdx = idx;
     render();
   }
 
@@ -706,10 +779,12 @@
     if (!cur || parseRoute().name !== 'practice') return;
     const tag = (e.target && e.target.tagName) || '';
     if (cur.answered) {
-      if (e.key === 'Enter' && tag !== 'BUTTON') { e.preventDefault(); nextQuestion(); }
+      if (e.key === 'Enter' && tag !== 'BUTTON') { e.preventDefault(); nextQuestion(); return; }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); prevQuestion(); }
       return;
     }
     if (tag === 'INPUT') return;
+    if (e.key === 'ArrowLeft') { e.preventDefault(); prevQuestion(); return; }
     const ph = byKey.get(cur.key);
     if (cur.form === 1 && ph.multi && e.key === 'Enter') { e.preventDefault(); submitMulti(); return; }
     if (/^[1-9]$/.test(e.key)) {

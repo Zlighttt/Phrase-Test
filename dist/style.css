@@ -313,3 +313,65 @@ button { font-family: inherit; }
   .letter-grid { grid-template-columns: repeat(auto-fill, minmax(66px, 1fr)); gap: 8px; }
   .option { padding: 11px 12px; font-size: 1rem; }
 }
+
+/* ---------- 首页：词表与导出 / 规则说明 并排 ---------- */
+.home-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.home-two { margin-top: 22px; }
+.home-two > .card .section-title { margin: 0 4px 12px; }
+.home-two > .card + .card { margin-top: 16px; }
+
+/* ---------- 练习页右栏（仅宽屏显示） ---------- */
+.side { display: none; }
+.side-title { font-weight: 800; font-size: 1rem; margin-bottom: 10px; }
+.side-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+.side-stats > div {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 9px 6px; text-align: center;
+}
+.side-stats b { display: block; font-size: 1.15rem; line-height: 1.25; }
+.side-stats span { font-size: .72rem; color: var(--muted); }
+.side-block { margin-top: 14px; }
+.side-block .k { display: block; font-size: .74rem; font-weight: 700; letter-spacing: .3px; color: var(--muted); margin-bottom: 4px; }
+.side-block p { margin: 0; font-size: .88rem; line-height: 1.65; }
+.side-block p b { font-size: .92rem; }
+
+/* ---------- 桌面 / 横屏 ---------- */
+@media (min-width: 900px) {
+  .topbar-inner, .view, .foot { max-width: 1040px; }
+  .view { padding: 26px 20px 72px; }
+  .view.practice { max-width: 860px; }
+  .topbar-inner { padding: 14px 20px; }
+  .brand { font-size: 1.2rem; }
+  .hero h1 { font-size: 1.72rem; }
+  .hero p { font-size: .96rem; }
+  .ring { width: 146px; height: 146px; }
+  .stat b { font-size: 1.4rem; }
+  .letter-grid { grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 12px; }
+  .home-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: stretch; margin-top: 22px; }
+  .start-row .btn.primary { max-width: 360px; }
+  .home-two > .card + .card { margin-top: 0; }
+  .phrase-list { grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); align-items: start; }
+  .list-tools { max-width: 720px; }
+  .qcard { padding: 26px 28px 24px; }
+  .qhint { font-size: .92rem; }
+  .phrase-big { font-size: 1.72rem; }
+  .sentence { font-size: 1.34rem; }
+  .chunks { gap: 12px; }
+  .chunk { font-size: 1.12rem; padding: 12px 18px; }
+  .input-row input { font-size: 1.18rem; padding: 15px 18px; }
+  .fb-grid { font-size: .95rem; }
+  .export-row { margin-top: 14px; }
+}
+
+/* 宽屏练习：左侧题卡 + 右侧进度/反馈 两栏 */
+@media (min-width: 1024px) {
+  .view.practice.split { max-width: 1080px; }
+  .qrow {
+    display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.72fr);
+    gap: 18px; align-items: start;
+  }
+  .qrow > * { margin-top: 0; }
+  .side { display: block; }
+  .qrow .feedback { margin-top: 0; }
+  .qrow .fb-actions .btn { flex: 0 0 auto; min-width: 160px; }
+}
+
