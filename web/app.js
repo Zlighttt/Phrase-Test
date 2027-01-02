@@ -318,6 +318,8 @@
   let histScope = null;    // 历史所属的练习范围
   let viewIdx = -1;        // >= 0 表示正在回看 hist[viewIdx]，-1 表示当前最新题
   let listUI = { tab: 'undone', q: '', letter: '', open: new Set() };
+  let homeUI = { q: '', open: new Set() };
+  const HOME_SEARCH_LIMIT = 30;
 
   function parseRoute() {
     const h = location.hash || '#/';
@@ -346,6 +348,70 @@
   // ============================================================
   // 5. 首页
   // ============================================================
+  function renderHomeSearch() {
+    const box = document.getElementById('home-search-results');
+    if (!box) return;
+    const raw = homeUI.q || '';
+    const q = raw.trim();
+    const clearBtn = document.getElementById('home-q-clear');
+    if (clearBtn) clearBtn.hidden = !raw;
+
+    if (!q) {
+      box.className = 'home-search-results is-empty';
+      box.innerHTML = '<div class="search-hint">输入关键词查找全部 <b>' + phrases.length + '</b> 个词组，例如 <code>look forward to</code>、<code>期盼</code>、<code>in time</code>。</div>';
+      return;
+    }
+
+    const ql = q.toLowerCase();
+    const terms = ql.split(/\s+/).filter(Boolean);
+    const found = [];
+    phrases.forEach(function (p) {
+      const hay = (p.phrase + ' ' + p.meaning + ' ' + p.zhFull + ' ' + p.fullSentence).toLowerCase();
+      if (!terms.every(function (t) { return hay.indexOf(t) >= 0; })) return;
+      const ph = p.phrase.toLowerCase();
+      let score = 4;
+      if (ph === ql) score = 0;
+      else if (ph.indexOf(ql) === 0) score = 1;
+      else if (ph.indexOf(ql) >= 0) score = 2;
+      else if (p.meaning.toLowerCase().indexOf(ql) >= 0) score = 3;
+      found.push({ p: p, score: score, i: found.length });
+    });
+    found.sort(function (a, b) { return a.score - b.score || a.i - b.i; });
+
+    if (!found.length) {
+      box.className = 'home-search-results is-empty';
+      box.innerHTML = '<div class="empty">没有找到匹配「' + esc(q) + '」的词组，换个关键词试试。</div>';
+      return;
+    }
+
+    const shown = found.slice(0, HOME_SEARCH_LIMIT);
+    const rows = shown.map(function (f) {
+      const p = f.p;
+      const m = mOf(p.key);
+      let tag, tagCls;
+      if (m >= 3) { tag = '已掌握'; tagCls = 'ok'; }
+      else if (m === 2) { tag = '已过 ③②'; tagCls = 's2'; }
+      else if (m === 1) { tag = '已过 ③'; tagCls = 's1'; }
+      else { tag = '未开始'; tagCls = ''; }
+      const open = homeUI.open.has(p.key) ? ' open' : '';
+      return '<div class="phrase-item' + open + '" data-key="' + esc(p.key) + '">' +
+        '<div class="head">' +
+          '<div><div class="p">' + esc(p.phrase) + '</div><div class="m">' + esc(p.meaning) + '</div></div>' +
+          '<span class="tag ' + tagCls + '">' + tag + '</span>' +
+        '</div>' +
+        '<div class="detail">' +
+          '<div class="line"><span class="muted">例句：</span><span class="en">' + esc(p.fullSentence) + '</span></div>' +
+          '<div class="line"><span class="muted">译文：</span>' + esc(p.zhFull) + '</div>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+
+    box.className = 'home-search-results';
+    box.innerHTML = '<div class="search-meta">找到 <b>' + found.length + '</b> 个词组' +
+      (found.length > shown.length ? ' · 只显示前 ' + shown.length + ' 个，输入更多关键词可缩小范围' : '') + '</div>' +
+      '<div class="search-grid' + (shown.length === 1 ? ' single' : '') + '">' + rows + '</div>';
+  }
+
   function renderHome() {
     setNav('home');
     const total = phrases.length;
@@ -394,6 +460,16 @@
         '</div>' +
       '</section>' +
 
+      '<section class="card home-search">' +
+        '<div class="section-title"><h2>查词组</h2><span>输入关键词，实时查找</span></div>' +
+        '<div class="home-search-box">' +
+          '<svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4.2-4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
+          '<input id="home-q" type="search" placeholder="搜索词组、中文含义或例句…" value="' + esc(homeUI.q) + '" autocomplete="off" autocapitalize="off" spellcheck="false">' +
+          '<button type="button" class="search-clear" id="home-q-clear" aria-label="清空搜索" hidden>×</button>' +
+        '</div>' +
+        '<div id="home-search-results" class="home-search-results is-empty"></div>' +
+      '</section>' +
+
       '<div class="section-title"><h2>按字母练习</h2><span>点击字母，只练该字母开头的词组</span></div>' +
       '<section class="card" style="padding:14px"><div class="letter-grid">' + letterCells + '</div></section>' +
 
@@ -437,6 +513,21 @@
         resetAll(); render(); toast('已重置全部进度');
       }
     });
+    const homeQ = document.getElementById('home-q');
+    homeQ.addEventListener('input', function () { homeUI.q = homeQ.value; renderHomeSearch(); });
+    document.getElementById('home-q-clear').addEventListener('click', function () {
+      homeQ.value = ''; homeUI.q = ''; homeUI.open.clear();
+      renderHomeSearch(); homeQ.focus();
+    });
+    document.getElementById('home-search-results').addEventListener('click', function (e) {
+      const head = e.target.closest ? e.target.closest('.phrase-item .head') : null;
+      if (!head) return;
+      const item = head.parentElement;
+      const key = item.getAttribute('data-key');
+      if (homeUI.open.has(key)) homeUI.open.delete(key); else homeUI.open.add(key);
+      item.classList.toggle('open');
+    });
+    renderHomeSearch();
     document.getElementById('foot').textContent = '词组测试 · 共 ' + total + ' 个词组 · 数据与进度仅保存在本地';
   }
 
